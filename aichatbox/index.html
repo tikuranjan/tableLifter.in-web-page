@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Chat Box — Folders, Prompts &amp; Export for 9 AIs</title>
+  <meta name="description" content="Organize ChatGPT, Claude, Gemini, Grok, Microsoft Copilot, Perplexity, DeepSeek, Mistral, and Poe conversations with folders, full-text search, slash prompts, offline ZIP export, and encrypted Google Drive backup." />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #162033;
+      --border: #334155;
+      --text: #f8fafc;
+      --soft: #cbd5e1;
+      --muted: #94a3b8;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --accent: #a5b4fc;
+      --green: #10b981;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at 15% 10%, #1e1b4b 0%, var(--bg) 48%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 0; border-bottom: 1px solid var(--border); gap: 16px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 19px; color: var(--text); }
+    .brand-icon {
+      width: 34px; height: 34px; border-radius: 9px; background: var(--primary);
+      display: inline-flex; align-items: center; justify-content: center; font-size: 17px;
+    }
+    nav { display: flex; gap: 20px; font-size: 14px; font-weight: 500; }
+    .hero { padding: 64px 0 44px; text-align: center; }
+    .badge {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: rgba(79, 70, 229, 0.22); border: 1px solid rgba(165, 180, 252, 0.35);
+      color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0.04em;
+    }
+    h1 { font-size: clamp(32px, 5vw, 50px); line-height: 1.15; margin: 18px auto 16px; max-width: 820px; }
+    .hero p { color: var(--soft); font-size: 18px; max-width: 680px; margin: 0 auto 28px; }
+    .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: 12px 22px; border-radius: 10px;
+      font-weight: 700; font-size: 15px; border: 1px solid var(--border);
+    }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover { background: var(--primary-hover); text-decoration: none; }
+    .btn-secondary { background: var(--surface); color: var(--text); }
+    .btn-secondary:hover { border-color: var(--accent); text-decoration: none; }
+    .platforms {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+      margin: 36px auto 0; max-width: 780px;
+    }
+    .plat-pill {
+      padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      background: var(--surface); border: 1px solid var(--border); color: var(--soft);
+    }
+    section { padding: 48px 0; border-top: 1px solid rgba(51, 65, 85, 0.55); }
+    h2 { font-size: 28px; margin: 0 0 10px; }
+    .sec-sub { color: var(--muted); margin: 0 0 28px; font-size: 15px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 22px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 17px; color: var(--text); }
+    .card p { margin: 0; color: var(--soft); font-size: 14px; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .price-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 26px; position: relative;
+    }
+    .price-card.featured { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+    .ribbon {
+      position: absolute; top: 14px; right: 14px; background: var(--primary);
+      color: #fff; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+    }
+    .price { font-size: 34px; font-weight: 800; margin: 10px 0 4px; }
+    .price small { font-size: 14px; font-weight: 500; color: var(--muted); }
+    ul.check { list-style: none; padding: 0; margin: 16px 0 0; font-size: 14px; color: var(--soft); }
+    ul.check li { padding: 5px 0; }
+    ul.check li::before { content: "✓ "; color: var(--green); font-weight: 700; }
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 0 44px;
+      color: var(--muted); font-size: 13px; display: flex; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/aichatbox/">
+        <span class="brand-icon" aria-hidden="true">📁</span>
+        <span>AI Chat Box</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="/aichatbox/privacy.html">Privacy Policy</a>
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="hero">
+        <span class="badge">CHROME EXTENSION · LOCAL-FIRST · 14 LANGUAGES</span>
+        <h1>Folders, Prompts &amp; Export for 9 AI Platforms</h1>
+        <p>Auto-save conversations, organize with nested folders, trigger inline <code>/</code> slash prompts, star key replies, transfer context between models, and export to Markdown, PDF, ZIP (+ Media), or encrypted Google Drive.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#pricing">Start 7-Day Free Pro Trial</a>
+          <a class="btn btn-secondary" href="#features">Explore Features</a>
+        </div>
+        <div class="platforms" aria-label="Supported AI platforms">
+          <span class="plat-pill">ChatGPT</span>
+          <span class="plat-pill">Claude</span>
+          <span class="plat-pill">Gemini</span>
+          <span class="plat-pill">Grok</span>
+          <span class="plat-pill">Microsoft Copilot</span>
+          <span class="plat-pill">Perplexity</span>
+          <span class="plat-pill">DeepSeek</span>
+          <span class="plat-pill">Mistral (Le Chat)</span>
+          <span class="plat-pill">Poe</span>
+        </div>
+      </div>
+
+      <section id="features">
+        <h2>Everything in One Clean Chrome Side Panel</h2>
+        <p class="sec-sub">Zero third-party servers. Your chats, folders, and prompts stay locally in your browser unless you export or back them up to your own Google Drive.</p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Smart Folders &amp; Active-AI Auto-Sort</h3>
+            <p>Automatically prioritizes chats and matching folders for whichever AI tab is currently open, with nested subfolders, color tags, pinning, and keyword auto-folder rules.</p>
+          </div>
+          <div class="card">
+            <h3>Reusable Prompt Library &amp; /Slash Menu</h3>
+            <p>Save templates with <code>{{variables}}</code>, type <code>/</code> in any of the 9 AI chat boxes for instant autocomplete, and run multi-step Prompt Chains.</p>
+          </div>
+          <div class="card">
+            <h3>Message Bookmarks &amp; Thread Minimap</h3>
+            <p>Star individual AI responses in live tabs or the Offline Reader and jump across long conversations using the visual scroll minimap.</p>
+          </div>
+          <div class="card">
+            <h3>Cross-Model Chat Handoff (⇄)</h3>
+            <p>Transfer full or compact conversation context from one AI model directly into another AI's composer with a custom follow-up prompt.</p>
+          </div>
+          <div class="card">
+            <h3>Markdown, PDF &amp; Offline ZIP (+ Media)</h3>
+            <p>Export chats as clean <code>.md</code>, print-ready PDF, or complete <code>.zip</code> archives bundling images, SVGs, audio, attachments, and an offline HTML viewer.</p>
+          </div>
+          <div class="card">
+            <h3>Encrypted Google Drive Sync</h3>
+            <p>Optional client-side AES-256-GCM passphrase encryption using narrow <code>drive.file</code> permission so AI Chat Box only accesses files it creates.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="pricing">
+        <h2>Simple, Transparent Pricing</h2>
+        <p class="sec-sub">Every install starts with a 7-day full Pro trial, then continues on the Free Forever plan or upgrades to AI Chat Box Pro. Prices include tax.</p>
+        <div class="pricing-grid">
+          <div class="price-card">
+            <h3>Free Forever</h3>
+            <div class="price">$0 <small>/ forever</small></div>
+            <ul class="check">
+              <li>Unlimited auto-saved chats across 9 AIs</li>
+              <li>Full-text search &amp; offline reader</li>
+              <li>Up to 3 folders &amp; 5 prompt templates</li>
+              <li>Markdown (.md) export &amp; JSON backup</li>
+            </ul>
+          </div>
+          <div class="price-card featured">
+            <h3>AI Chat Box Pro — Monthly</h3>
+            <div class="price">$7.99 <small>/ month</small></div>
+            <ul class="check">
+              <li>Unlimited folders &amp; nested subfolders</li>
+              <li>Unlimited prompts, chains &amp; auto-rules</li>
+              <li>Offline .ZIP (+ Media) &amp; Print PDF export</li>
+              <li>Google Drive export &amp; encrypted backup</li>
+            </ul>
+          </div>
+          <div class="price-card featured">
+            <span class="ribbon">SAVE 37%</span>
+            <h3>AI Chat Box Pro — Yearly</h3>
+            <div class="price">$59.99 <small>/ year</small></div>
+            <ul class="check">
+              <li>All Pro features unlocked</li>
+              <li>Billed annually (2 months + extra savings)</li>
+              <li>Cancel anytime in Polar Customer Portal</li>
+              <li>14-language UI &amp; WCAG 2.1 AA accessible</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div>© 2026 AI Chat Box (tablelifter.in)</div>
+      <div>
+        <a href="/aichatbox/privacy.html">Privacy Policy</a> ·
+        <a href="mailto:support@tablelifter.in">support@tablelifter.in</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
