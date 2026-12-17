@@ -3,8 +3,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>TableLifter Studio — TableLifter Studio</title>
-  <meta name="description" content="Extract tables from live web pages, digital PDFs, and scanned images (OCR) into a full grid with formulas, pivot tables, charts, and styled Excel/PDF export." />
+  <title>TableLifter — Offline Spreadsheet &amp; Table Extractor</title>
+  <meta name="description" data-i18n-content="tl_desc" content="Extract tables from live web pages, digital PDFs, and scanned images (OCR) into a full grid with formulas, pivot tables, charts, and styled Excel/PDF export." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="TableLifter — Offline Spreadsheet &amp; Table Extractor" />
+  <meta property="og:description" content="Extract tables from live web pages, digital PDFs, and scanned images (OCR) into a full grid with formulas, pivot tables, charts, and styled Excel/PDF export." />
+  <meta property="og:url" content="https://tablelifter.in/tablelifter/" />
+  <meta property="og:image" content="https://tablelifter.in/assets/icons/tablelifter.png" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/png" href="../assets/icons/tablelifter.png" />
   <link rel="stylesheet" href="../assets/style.css" />
   <style>
     :root {
@@ -23,35 +30,35 @@
       <span>TableLifter Studio</span>
     </a>
     <nav class="nav-links" aria-label="Primary">
-      <a href="../tablelifter/index.html" class="active">TableLifter</a>
+      <a href="../tablelifter/index.html" class="active" aria-current="page">TableLifter</a>
       <a href="../aichatbox/index.html">AI Chat Box</a>
       <a href="../chemistudio/index.html">ChemiStudio</a>
       <a href="../hushprompt/index.html">HushPrompt</a>
       <a href="../privacy.html" data-i18n="nav_privacy">Privacy</a>
-          <select id="tl-lang-select" class="lang-select" aria-label="Language"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt_BR">Português</option><option value="it">Italiano</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh_CN">简体中文</option><option value="ru">Русский</option><option value="ar">العربية</option><option value="tr">Türkçe</option><option value="id">Bahasa Indonesia</option><option value="vi">Tiếng Việt</option></select>
+      <select id="tl-lang-select" class="lang-select" aria-label="Language"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt_BR">Português</option><option value="it">Italiano</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh_CN">简体中文</option><option value="ru">Русский</option><option value="ar">العربية</option><option value="tr">Türkçe</option><option value="id">Bahasa Indonesia</option><option value="vi">Tiếng Việt</option></select>
     </nav>
   </div>
 </header>
 
 <main class="wrap">
-  <section class="hero" style="border-top:none;">
-    <div style="margin-bottom:18px;">
-      <img src="../assets/icons/tablelifter.png" alt="TableLifter Studio icon" style="width:72px;height:72px;border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,0.45);" />
+  <section class="hero hero-flush">
+    <div class="hero-icon-wrap">
+      <img class="hero-icon" src="../assets/icons/tablelifter.png" alt="TableLifter Studio icon" width="72" height="72" />
     </div>
-    <span class="eyebrow">Offline Spreadsheet & Table Extractor · v1.9.0</span>
+    <span class="eyebrow" data-i18n="tl_eyebrow">Offline Spreadsheet &amp; Table Extractor · v1.9.0</span>
     <h1 data-i18n-html="tl_h1">Lift any table into an <span>offline spreadsheet studio</span>.</h1>
     <p class="lead" data-i18n="tl_lead">Extract tables from live web pages, digital PDFs, and scanned images (OCR) into a full grid with formulas, pivot tables, charts, and styled Excel/PDF export.</p>
     <div class="cta-row">
-      <a class="btn btn-primary" href="#pricing">Get TableLifter Studio</a>
+      <a class="btn btn-primary" href="#pricing" data-i18n="tl_btn_get">Get TableLifter Studio</a>
       <a class="btn btn-secondary" href="privacy.html" data-i18n="btn_privacy_policy">Privacy Policy</a>
     </div>
     <div class="pill-strip">
-      <span class="pill">Web Table Picker</span>
-      <span class="pill">PDF & Tesseract OCR</span>
-      <span class="pill">Pivot Tables & Slicers</span>
-      <span class="pill">Chart Studio</span>
-      <span class="pill">Styled XLSX / PDF</span>
-      <span class="pill">100% Local</span>
+      <span class="pill" data-i18n="tl_pill_web">Web Table Picker</span>
+      <span class="pill" data-i18n="tl_pill_ocr">PDF &amp; Tesseract OCR</span>
+      <span class="pill" data-i18n="tl_pill_pivot">Pivot Tables &amp; Slicers</span>
+      <span class="pill" data-i18n="tl_pill_chart">Chart Studio</span>
+      <span class="pill" data-i18n="tl_pill_export">Styled XLSX / PDF</span>
+      <span class="pill" data-i18n="tl_pill_local">100% Local</span>
     </div>
   </section>
 
@@ -70,11 +77,10 @@
     </div>
   </section>
 
-
   <section id="how-to-use">
     <div class="sec-head">
       <h2 data-i18n="sec_howto">How to Use TableLifter Studio</h2>
-      <p>Go from raw web page, PDF, or scanned image to a clean workbook in four steps.</p>
+      <p data-i18n="tl_how_sub">Go from raw web page, PDF, or scanned image to a clean workbook in four steps.</p>
     </div>
     <div class="steps-grid">
       <div class="step-card">
@@ -103,7 +109,7 @@
   <section id="limitations">
     <div class="sec-head">
       <h2 data-i18n="sec_limits">Limitations &amp; Scope</h2>
-      <p>What TableLifter Studio does and does not do so you know what to expect.</p>
+      <p data-i18n="tl_limits_sub">What TableLifter Studio does and does not do so you know what to expect.</p>
     </div>
     <div class="limits-box">
       <ul class="limits-list">
@@ -122,52 +128,52 @@
     </div>
     <div class="pricing-grid">
       <div class="price-card">
-      <div>
-        <div class="price-tier">Free</div>
-        <div class="price-amt">$0 <span>forever</span></div>
-        <ul class="price-list">
-          <li>Web table picker &amp; instant capture</li>
-          <li>Offline spreadsheet grid &amp; formulas</li>
-          <li>CSV &amp; basic clipboard export</li>
-          <li>100% local processing</li>
-        </ul>
+        <div>
+          <div class="price-tier" data-i18n="tl_free_tier">Free</div>
+          <div class="price-amt" data-i18n-html="tl_free_amt">$0 <span>forever</span></div>
+          <ul class="price-list">
+            <li data-i18n="tl_free_1">Web table picker &amp; instant capture</li>
+            <li data-i18n="tl_free_2">Offline spreadsheet grid &amp; formulas</li>
+            <li data-i18n="tl_free_3">CSV &amp; basic clipboard export</li>
+            <li data-i18n="tl_free_4">100% local processing</li>
+          </ul>
+        </div>
+        <a class="btn btn-secondary" href="../index.html#tools" data-i18n="btn_included">Included in Extension</a>
       </div>
-      <a class="btn btn-secondary" href="../index.html#tools" data-i18n="btn_included">Included in Extension</a>
-    </div>
       <div class="price-card">
-      <div>
-        <div class="price-tier">Pro Monthly</div>
-        <div class="price-amt">Monthly <span>via Polar</span></div>
-        <ul class="price-list">
-          <li>PDF &amp; OCR scanned table extraction</li>
-          <li>Pivot tables, slicers &amp; Chart Studio</li>
-          <li>Styled XLSX, password-protected PDF &amp; Drive export</li>
-          <li>Financial statements &amp; Copilot commands</li>
-        </ul>
+        <div>
+          <div class="price-tier" data-i18n="tl_pro_m_tier">Pro Monthly</div>
+          <div class="price-amt" data-i18n-html="tl_pro_m_amt">$4.99 <span>/ month</span></div>
+          <ul class="price-list">
+            <li data-i18n="tl_pro_m_1">PDF &amp; OCR scanned table extraction</li>
+            <li data-i18n="tl_pro_m_2">Pivot tables, slicers &amp; Chart Studio</li>
+            <li data-i18n="tl_pro_m_3">Styled XLSX, password-protected PDF &amp; Drive export</li>
+            <li data-i18n="tl_pro_m_4">Financial statements &amp; Copilot commands</li>
+          </ul>
+        </div>
+        <a class="btn btn-secondary" href="https://buy.polar.sh/polar_cl_Qz6GrLISsMTR2PqxvVx6o3uFNLn2bTO4IyUjP40stqY" target="_blank" rel="noopener" data-i18n="tl_btn_monthly">Get Monthly License</a>
       </div>
-      <a class="btn btn-secondary" href="https://buy.polar.sh/polar_cl_Qz6GrLISsMTR2PqxvVx6o3uFNLn2bTO4IyUjP40stqY" target="_blank" rel="noopener">Get Monthly License</a>
-    </div>
       <div class="price-card featured">
-      <div>
-        <div class="price-tier">Pro Annual · Best Value</div>
-        <div class="price-amt">Annual <span>via Polar</span></div>
-        <ul class="price-list">
-          <li>Everything in Pro Monthly</li>
-          <li>All future v1.x updates included</li>
-          <li>Priority email support</li>
-          <li>Instant license key activation</li>
-        </ul>
+        <div>
+          <div class="price-tier" data-i18n="tl_pro_a_tier">Pro Annual · Best Value</div>
+          <div class="price-amt" data-i18n-html="tl_pro_a_amt">$29.99 <span>/ year</span></div>
+          <ul class="price-list">
+            <li data-i18n="tl_pro_a_1">Everything in Pro Monthly</li>
+            <li data-i18n="tl_pro_a_2">All future v1.x updates included</li>
+            <li data-i18n="tl_pro_a_3">Priority email support</li>
+            <li data-i18n="tl_pro_a_4">Instant license key activation</li>
+          </ul>
+        </div>
+        <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_9YfjFEm3XGSForPxN85H19aLHcR6vBEXFlbJn0tcEwq" target="_blank" rel="noopener" data-i18n="tl_btn_annual">Get Annual License</a>
       </div>
-      <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_9YfjFEm3XGSForPxN85H19aLHcR6vBEXFlbJn0tcEwq" target="_blank" rel="noopener">Get Annual License</a>
-    </div>
     </div>
   </section>
 
   <section>
-    <div class="card" style="flex-direction:row;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+    <div class="card card-row">
       <div>
         <h3 data-i18n="sec_privacy_arch">Privacy-First Architecture</h3>
-        <p style="margin-top:4px;">All tables, PDFs, and spreadsheets are processed locally in your browser. Optional Google Drive export uses drive.file scope only.</p>
+        <p data-i18n="tl_privacy_body">All tables, PDFs, and spreadsheets are processed locally in your browser. Optional Google Drive export uses drive.file scope only.</p>
       </div>
       <a class="btn btn-secondary" href="privacy.html" data-i18n="btn_read_privacy">Read Full Privacy Policy</a>
     </div>
