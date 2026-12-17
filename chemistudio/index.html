@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>ChemiStudio — TableLifter Studio</title>
   <meta name="description" content="Sketch chemical structures and reactions, convert SMILES, compute MW/cLogP/TPSA with bundled RDKit WASM, inspect 3D VSEPR models, and export SVG, PNG, MOL &amp; JSON." />
   <link rel="stylesheet" href="../assets/style.css" />
@@ -44,6 +45,7 @@
     <p class="lead" data-i18n="cs_lead">Sketch chemical structures and reactions, convert SMILES, compute MW/cLogP/TPSA with bundled RDKit WASM, inspect 3D VSEPR models, and export SVG, PNG, MOL &amp; JSON.</p>
     <div class="cta-row">
       <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/chemistudio-%E2%80%94-2d-3d-chemi/pefjiflmbobaidejldlddkkilbjfobhb" target="_blank" rel="noopener" data-i18n="btn_add_chrome_free">Add to Chrome — Free</a>
+      <a class="btn btn-secondary" href="#demo">Watch Demo</a>
       <a class="btn btn-secondary" href="privacy.html" data-i18n="btn_privacy_policy">Privacy Policy</a>
     </div>
     <div class="pill-strip">
@@ -53,6 +55,22 @@
       <span class="pill">SMILES & PubChem</span>
       <span class="pill">SVG / PNG / MOL / JSON</span>
       <span class="pill">$5 Lifetime</span>
+    </div>
+  </section>
+
+  <section id="demo" aria-labelledby="demo-heading">
+    <div class="sec-head">
+      <h2 id="demo-heading">Watch ChemiStudio in Action</h2>
+      <p>Tour the 2D structure &amp; reaction editor, offline RDKit WASM engine, 3D VSEPR viewer, and publication-ready exports.</p>
+    </div>
+    <div class="video-wrap">
+      <div class="video-frame" data-yt-id="NQFsu2w6oyA" data-yt-title="ChemiStudio — Offline 2D &amp; 3D Chemistry Editor in Chrome">
+        <a class="video-facade" href="https://www.youtube.com/watch?v=NQFsu2w6oyA" target="_blank" rel="noopener" aria-label="Play video: ChemiStudio — Offline 2D &amp; 3D Chemistry Editor in Chrome">
+          <img src="https://i.ytimg.com/vi/NQFsu2w6oyA/hqdefault.jpg" alt="ChemiStudio — Offline 2D &amp; 3D Chemistry Editor in Chrome" loading="lazy" />
+          <span class="video-play-btn" aria-hidden="true"></span>
+        </a>
+      </div>
+      <p class="video-caption"><a href="https://www.youtube.com/watch?v=NQFsu2w6oyA" target="_blank" rel="noopener">Watch on YouTube</a></p>
     </div>
   </section>
 
@@ -176,5 +194,27 @@
   </div>
 </footer>
 <script src="../assets/i18n.js"></script>
+<script>
+  (function () {
+    document.querySelectorAll('.video-frame[data-yt-id]').forEach(function (box) {
+      var link = box.querySelector('.video-facade');
+      if (!link) return;
+      link.addEventListener('click', function (e) {
+        if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
+        e.preventDefault();
+        var id = box.getAttribute('data-yt-id');
+        var title = box.getAttribute('data-yt-title') || 'YouTube video';
+        var iframe = document.createElement('iframe');
+        iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0';
+        iframe.title = title;
+        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        iframe.allowFullscreen = true;
+        box.innerHTML = '';
+        box.appendChild(iframe);
+      });
+    });
+  })();
+</script>
 </body>
 </html>
