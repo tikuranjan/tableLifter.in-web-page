@@ -1,118 +1,82 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Privacy Policy — HushPrompt Local AI Privacy Firewall</title>
-  <style>
-    :root { color-scheme: light dark; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px 56px; line-height: 1.65; }
-    h1 { font-size: 28px; margin-bottom: 4px; }
-    h2 { font-size: 19px; margin: 30px 0 8px; }
-    p, li { margin: 8px 0; }
-    ul { padding-left: 22px; }
-    table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; }
-    th, td { border: 1px solid rgba(148, 163, 184, 0.45); padding: 8px 10px; text-align: left; vertical-align: top; }
-    th { background: rgba(148, 163, 184, 0.15); }
-    .meta { color: #64748b; font-size: 14px; }
-    .summary { border: 1px solid rgba(5, 150, 105, 0.5); border-radius: 10px; padding: 14px 18px; background: rgba(5, 150, 105, 0.07); }
-    .placeholder { background: rgba(245, 158, 11, 0.2); padding: 0 4px; border-radius: 4px; }
-    code { background: rgba(148, 163, 184, 0.2); padding: 1px 5px; border-radius: 4px; font-size: 13px; }
-  </style>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <style>:root { --accent: #34d399; --glow-1: rgba(52, 211, 153, 0.16); }</style>
 </head>
-<body>
-  <h1>Privacy Policy</h1>
-  <p class="meta">HushPrompt — Local AI Privacy Firewall<br />Effective date: 17 December 2026 · Last updated: 17 December 2026</p>
-
-  <div class="summary">
-    <p><strong>In short:</strong> HushPrompt runs entirely in your browser. It does not have a server, it does not collect your prompts, and it does not track you. The only network request it makes is a license check to Polar.sh when you use a paid plan. You can read exactly what is stored and where in the table below.</p>
+<body class="bg-glow">
+<header class="site-header">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-dot">TL</span>
+      <span>TableLifter Studio</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../tablelifter/index.html">TableLifter</a>
+      <a href="../aichatbox/index.html">AI Chat Box</a>
+      <a href="../chemistudio/index.html">ChemiStudio</a>
+      <a href="../hushprompt/index.html" class="active">HushPrompt</a>
+      <a href="../privacy.html" data-i18n="nav_privacy">Privacy</a>
+          <select id="tl-lang-select" class="lang-select" aria-label="Language"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt_BR">Português</option><option value="it">Italiano</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh_CN">简体中文</option><option value="ru">Русский</option><option value="ar">العربية</option><option value="tr">Türkçe</option><option value="id">Bahasa Indonesia</option><option value="vi">Tiếng Việt</option></select>
+    </nav>
   </div>
+</header>
+<main class="wrap prose">
+  <h1>Privacy Policy: HushPrompt — Local AI Privacy Firewall</h1>
+  <p class="meta">Last updated: December 17, 2026</p>
 
-  <h2>1. Who we are</h2>
-  <p>HushPrompt is a Chrome extension that masks secrets and sensitive names in messages you type into Claude (claude.ai), ChatGPT (chatgpt.com) and Gemini (gemini.google.com). This policy describes how the extension handles information. It does not cover the chat services themselves, the Polar.sh checkout, or the HushPrompt website, which have their own policies.</p>
-  <p>Contact for privacy questions: <span class="placeholder">[contact email to be added before publishing]</span></p>
+  <h2>Summary</h2>
+  <p>HushPrompt processes your prompts, custom terms, rules, and scanned text files entirely on your computer. It does not send your prompts, masked values, or settings to us or to any third party. It has no user accounts, no analytics, and no advertising.</p>
 
-  <h2>2. What HushPrompt processes, and where</h2>
-  <p>Everything HushPrompt does with your prompts happens inside your browser:</p>
+  <h2>What the extension reads</h2>
   <ul>
-    <li><strong>Your prompts</strong> are read from the chat's text box so that secrets can be masked before the message is sent. HushPrompt does not transmit them anywhere.</li>
-    <li><strong>Masked values</strong> (the real secret or name that was replaced) are kept in memory for the open chat tab, so the reply can show them again. They are discarded when the tab is closed. They are not written to disk.</li>
-    <li><strong>The assistant's replies</strong> are read from the chat page only to put the real values back on your screen. HushPrompt does not send replies anywhere.</li>
-    <li><strong>Files you scan</strong> in the popup are read and masked locally. The file is not uploaded.</li>
+    <li><strong>Supported AI chat sites (<code>claude.ai</code>, <code>chatgpt.com</code>, <code>gemini.google.com</code>):</strong> Reads text in the prompt box before you send to detect sensitive values, and reads assistant replies on the page to restore masked placeholders locally.</li>
+    <li><strong>Local text files (optional):</strong> If you use the file/log scrubber in the extension popup, the selected text file is read and masked locally in your browser and is never uploaded.</li>
   </ul>
 
-  <h2>3. Information stored on your device</h2>
-  <p>HushPrompt stores the following in your browser's extension storage. None of it is sent to us.</p>
+  <h2>What the extension stores, and where</h2>
   <table>
-    <thead>
-      <tr><th>What</th><th>Why</th><th>Where it is kept</th><th>How long</th></tr>
-    </thead>
+    <thead><tr><th>Data</th><th>Where</th><th>Kept until</th></tr></thead>
     <tbody>
-      <tr><td>Custom names, project codes and terms you add</td><td>So they are masked</td><td>Extension local storage, not encrypted</td><td>Until you remove them or uninstall</td></tr>
-      <tr><td>Custom detector rules and workspace profiles</td><td>So they are applied</td><td>Extension local storage</td><td>Until you remove them or uninstall</td></tr>
-      <tr><td>Settings: masking on or off, theme, language</td><td>To remember your choices</td><td>Extension local storage</td><td>Until you change them or uninstall</td></tr>
-      <tr><td>License key, activation ID and plan (paid users only)</td><td>To keep the plan active</td><td>Extension local storage</td><td>Until you deactivate or uninstall</td></tr>
-      <tr><td>Recent activity: mask type, chat site name, time. Never the values.</td><td>Shown in the popup</td><td>Session storage</td><td>Cleared when the browser closes</td></tr>
-      <tr><td>Masked values for the open tab</td><td>To restore them in replies</td><td>Memory only</td><td>Cleared when the tab closes</td></tr>
+      <tr><td>Custom terms, rules, profiles &amp; UI language</td><td>Chrome local extension storage</td><td>You delete them or uninstall</td></tr>
+      <tr><td>Masking on/off state &amp; optional license state</td><td>Chrome local extension storage</td><td>You change/deactivate or uninstall</td></tr>
+      <tr><td>Masked values (real secrets) &amp; tab allow-list</td><td>Memory of the chat tab only</td><td>Tab is closed or reloaded</td></tr>
+      <tr><td>Recent activity (mask types &amp; timestamps, never values)</td><td>Chrome session storage</td><td>Browser closes</td></tr>
     </tbody>
   </table>
-  <p>Uninstalling HushPrompt removes all of this data from your browser.</p>
 
-  <h2>4. Network requests</h2>
-  <p>HushPrompt makes one kind of network request:</p>
+  <h2>What leaves your computer</h2>
   <ul>
-    <li><strong>License check (paid plans only).</strong> When you activate, check or deactivate a license, HushPrompt sends your license key, an activation ID and a device label to Polar.sh (<code>api.polar.sh</code>). It sends nothing else: no prompts, no masked values, no browsing data. Polar.sh handles this request under its own privacy policy.</li>
-    <li><strong>Purchases.</strong> If you buy a plan, the purchase happens on Polar.sh's checkout page. Polar.sh collects the payment and billing details you enter there.</li>
-  </ul>
-  <p>HushPrompt loads its translation files from inside the extension package, so no other requests are made. It does not load remote scripts, fonts or images, and it contains no analytics, advertising or crash-reporting code.</p>
-
-  <h2>5. What HushPrompt does not do</h2>
-  <ul>
-    <li>It does not collect, sell, rent or share your prompts, your replies, or your personal information.</li>
-    <li>It does not send any data to a HushPrompt server, because there is no such server.</li>
-    <li>It does not track your browsing or read pages other than the three supported chat sites.</li>
-    <li>It does not use analytics, advertising identifiers, cookies or fingerprinting.</li>
-    <li>It does not create an account.</li>
+    <li><strong>Prompts:</strong> The extension itself never transmits your prompts. Only what you choose to send to the AI chat site leaves your browser (as masked placeholders unless you opt to send a value as written), handled under that chat site's privacy policy.</li>
+    <li><strong>Optional paid license validation (<code>https://api.polar.sh</code>):</strong> If you activate a paid Lifetime license key, the extension sends only your license key, organization ID, activation ID, and app label to Polar to activate and periodically verify your license. No prompts, secrets, or browsing data are ever included. Free plan users make zero network requests.</li>
   </ul>
 
-  <h2>6. Permissions and why they are needed</h2>
+  <h2>Permissions</h2>
   <ul>
-    <li><strong>Storage:</strong> to save your settings, custom terms and rules, and license status on your device.</li>
-    <li><strong>Access to claude.ai, chatgpt.com and gemini.google.com:</strong> to read the prompt box before you send, mask sensitive text, and restore real values in replies. HushPrompt runs only on these three sites.</li>
-    <li><strong>Access to api.polar.sh:</strong> to check paid licenses. Used only for the request described in section 4.</li>
+    <li><strong><code>storage</code>:</strong> Saves local settings, custom terms, rules, optional license state, session-only activity counts, and reads enterprise <code>managed</code> policies.</li>
+    <li><strong>Host access to <code>claude.ai</code>, <code>chatgpt.com</code>, <code>gemini.google.com</code>:</strong> Runs the local prompt firewall and reply restorer on supported AI chats only.</li>
+    <li><strong>Host access to <code>api.polar.sh</code>:</strong> Validates optional Lifetime license keys via Polar's public customer-portal API.</li>
   </ul>
 
-  <h2>7. Organisation-managed settings</h2>
-  <p>If your organisation deploys HushPrompt, it can set policies such as locked terms that are always masked, locked detector rules, and whether masking can be paused. Those policies are read from your browser's managed settings. Your organisation chooses what these policies contain; HushPrompt does not send them anywhere. Your organisation may have its own policies about the data you enter into chat tools.</p>
-
-  <h2>8. Third parties</h2>
-  <ul>
-    <li><strong>Claude, ChatGPT and Gemini.</strong> When you send a message, the text that reaches these services is the masked version, with placeholders in place of the detected values. Their own privacy policies govern what they do with the text they receive.</li>
-    <li><strong>Polar.sh.</strong> Handles license checks and purchases, as described in section 4.</li>
-  </ul>
-  <p>We do not sell or share data with any other third party.</p>
-
-  <h2>9. Limits of masking</h2>
-  <p>HushPrompt detects secrets using patterns and the names you add. No detection is perfect: a secret in an unusual format, a name you did not add, a file attachment, or a pasted image may not be masked. Review the send panel before you press Send, and do not rely on HushPrompt for information that must never leave your device.</p>
-
-  <h2>10. Your choices</h2>
-  <ul>
-    <li>Pause masking at any time with the popup toggle or the Ctrl+Shift+Y shortcut (Command+Shift+Y on Mac), unless your organisation has turned pausing off.</li>
-    <li>Remove custom terms, rules and profiles in the popup.</li>
-    <li>Deactivate a license from the popup to free the activation on that browser.</li>
-    <li>Uninstall HushPrompt to remove all data it has stored on your device.</li>
-  </ul>
-
-  <h2>11. Children</h2>
-  <p>HushPrompt is not directed at children under 13, and it does not knowingly collect information from them. The chat services it works with have their own age requirements.</p>
-
-  <h2>12. Changes to this policy</h2>
-  <p>If we change how HushPrompt handles information, we will update this page and the date at the top. A change that adds data collection would be described here before it takes effect.</p>
-
-  <h2>13. Chrome Web Store limited-use statement</h2>
-  <p>HushPrompt's use of information received from your browser complies with the Chrome Web Store User Data Policy, including its Limited Use requirements. The information is used only to provide the masking features you use. It is not used for advertising, is not sold, and is not used to determine creditworthiness or for lending.</p>
-
-  <h2>14. Contact</h2>
-  <p>For questions about this policy or about how HushPrompt handles data, contact <span class="placeholder">tiku8nitrr@gmail.com</span>.</p>
+  <h2>Contact</h2>
+  <p>Questions? Email <a href="mailto:tiku8nitrr@gmail.com">tiku8nitrr@gmail.com</a>.</p>
+</main>
+<footer>
+  <div class="wrap footer-inner">
+    <div data-i18n="footer_copy">© 2026 TableLifter Studio · Local-first Chrome extensions</div>
+    <div class="footer-links">
+      <a href="../tablelifter/index.html">TableLifter</a>
+      <a href="../aichatbox/index.html">AI Chat Box</a>
+      <a href="../chemistudio/index.html">ChemiStudio</a>
+      <a href="../hushprompt/index.html">HushPrompt</a>
+      <a href="../privacy.html" data-i18n="footer_privacy_hub">Privacy Hub</a>
+      <a href="mailto:tiku8nitrr@gmail.com" data-i18n="footer_support">Support</a>
+    </div>
+  </div>
+</footer>
+<script src="../assets/i18n.js"></script>
 </body>
 </html>

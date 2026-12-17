@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HushPrompt — TableLifter Studio</title>
+  <meta name="description" content="Automatically intercept API keys, passwords, emails, and custom client names on ChatGPT, Claude, and Gemini — then restore the real values locally in replies on screen." />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <style>
+    :root {
+      --accent: #34d399;
+      --accent-bg: rgba(52, 211, 153, 0.18);
+      --accent-border: #34d39955;
+      --glow-1: rgba(52, 211, 153, 0.18);
+    }
+  </style>
+</head>
+<body class="bg-glow">
+<header class="site-header">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-dot">TL</span>
+      <span>TableLifter Studio</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../tablelifter/index.html">TableLifter</a>
+      <a href="../aichatbox/index.html">AI Chat Box</a>
+      <a href="../chemistudio/index.html">ChemiStudio</a>
+      <a href="../hushprompt/index.html" class="active">HushPrompt</a>
+      <a href="../privacy.html" data-i18n="nav_privacy">Privacy</a>
+          <select id="tl-lang-select" class="lang-select" aria-label="Language"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt_BR">Português</option><option value="it">Italiano</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh_CN">简体中文</option><option value="ru">Русский</option><option value="ar">العربية</option><option value="tr">Türkçe</option><option value="id">Bahasa Indonesia</option><option value="vi">Tiếng Việt</option></select>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" style="border-top:none;">
+    <div style="margin-bottom:18px;">
+      <img src="../assets/icons/hushprompt.png" alt="HushPrompt icon" style="width:72px;height:72px;border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,0.45);" />
+    </div>
+    <span class="eyebrow">Local AI Privacy Firewall · v0.15.0</span>
+    <h1 data-i18n-html="hp_h1">Mask secrets <span>before</span> they reach AI chats.</h1>
+    <p class="lead" data-i18n="hp_lead">Automatically intercept API keys, passwords, emails, and custom client names on ChatGPT, Claude, and Gemini — then restore the real values locally in replies on screen.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#pricing">Get HushPrompt</a>
+      <a class="btn btn-secondary" href="privacy.html" data-i18n="btn_privacy_policy">Privacy Policy</a>
+    </div>
+    <div class="pill-strip">
+      <span class="pill">ChatGPT</span>
+      <span class="pill">Claude</span>
+      <span class="pill">Gemini</span>
+      <span class="pill">Memory-Only Vault</span>
+      <span class="pill">Local Log Scrubber</span>
+      <span class="pill">Enterprise Policy</span>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="sec-head">
+      <h2 data-i18n="sec_features">Key Capabilities</h2>
+      <p data-i18n="sec_features_sub">Engineered to run locally inside Chrome with zero cloud dependencies.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card"><h3 data-i18n="hp_f1_t">Pre-Send Review Panel</h3><p data-i18n="hp_f1_d">Catches API tokens, private keys, connection strings, emails, and phones before anything leaves your browser.</p></div>
+      <div class="card"><h3 data-i18n="hp_f2_t">Automatic Local Restore</h3><p data-i18n="hp_f2_d">Replaces secrets with placeholders like [[MASK_API_TOKEN_1]] and restores real values in replies on screen.</p></div>
+      <div class="card"><h3 data-i18n="hp_f3_t">Memory-Only Secret Vault</h3><p data-i18n="hp_f3_d">Real secret values live only in tab memory and are never written to disk, logs, or external servers.</p></div>
+      <div class="card"><h3 data-i18n="hp_f4_t">Local File &amp; Log Scrubber</h3><p data-i18n="hp_f4_d">Drop .env, .log, .json, or .csv files into the popup to scrub secrets offline while preserving valid syntax.</p></div>
+      <div class="card"><h3 data-i18n="hp_f5_t">Rule Packs &amp; Workspaces</h3><p data-i18n="hp_f5_d">Switch between client profiles and enable curated packs for Cloud/DevOps, FinTech, and Agency NDAs.</p></div>
+      <div class="card"><h3 data-i18n="hp_f6_t">Chrome Enterprise Ready</h3><p data-i18n="hp_f6_d">Supports Chrome managed policy for locked terms, locked rules, and disabling pause across teams.</p></div>
+    </div>
+  </section>
+
+
+  <section id="how-to-use">
+    <div class="sec-head">
+      <h2 data-i18n="sec_howto">How to Use HushPrompt</h2>
+      <p>Protect sensitive data in AI chats without changing how you work.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <span class="step-num">1</span>
+        <h3 data-i18n="hp_s1_t">Type Normally in AI Chats</h3>
+        <p data-i18n="hp_s1_d">Open ChatGPT, Claude, or Gemini and write your prompt as usual. HushPrompt automatically scans your input locally before it is sent.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">2</span>
+        <h3 data-i18n="hp_s2_t">Review &amp; Mask</h3>
+        <p data-i18n="hp_s2_d">When secrets (API keys, passwords, emails, or custom terms) are detected, the review panel appears. Choose to mask, send as written, or allow in this tab.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">3</span>
+        <h3 data-i18n="hp_s3_t">Read Restored Replies</h3>
+        <p data-i18n-html="hp_s3_d">Only placeholders (like <code>[[MASK_API_TOKEN_1]]</code>) leave your browser. HushPrompt automatically swaps your real values back into the reply on your screen.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">4</span>
+        <h3 data-i18n="hp_s4_t">Customize &amp; Scrub Files</h3>
+        <p data-i18n-html="hp_s4_d">Open the popup to add client names, custom regex rules, run a 1-click self-test, or scrub local <code>.env</code>, <code>.log</code>, <code>.json</code>, and <code>.csv</code> files offline.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="limitations">
+    <div class="sec-head">
+      <h2 data-i18n="sec_limits">Limitations &amp; Scope</h2>
+      <p>Important privacy and detection boundaries to keep in mind.</p>
+    </div>
+    <div class="limits-box">
+      <ul class="limits-list">
+        <li data-i18n-html="hp_lim_1"><strong>Supported Chat Sites:</strong> Runs strictly on <code>claude.ai</code>, <code>chatgpt.com</code>, and <code>gemini.google.com</code>. Other AI websites are not monitored.</li>
+        <li data-i18n-html="hp_lim_2"><strong>No Image or Attachment Scanning:</strong> Does not scan pasted screenshots or uploaded chat attachments. Use the popup's local file scrubber for text/log files (up to 1 MB / 200k chars).</li>
+        <li data-i18n-html="hp_lim_3"><strong>Custom Names Must Be Added:</strong> Built-in detectors catch structured secrets (keys, tokens, emails, IPs, phones), not arbitrary client or project names — add those under Custom Terms.</li>
+        <li data-i18n-html="hp_lim_4"><strong>Memory-Only Vault:</strong> Real secrets are never written to disk; closing or reloading a chat tab clears that tab's restore map. Free allows 25 terms / 5 rules; Lifetime ($5) unlocks 500 terms, 50 rules, 10 profiles, Rule Packs, and the file scrubber.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="sec-head">
+      <h2 data-i18n="sec_pricing">Simple, Transparent Pricing</h2>
+      <p data-i18n="sec_pricing_sub">Start free immediately. Upgrade anytime via Polar with instant license key delivery.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card">
+      <div>
+        <div class="price-tier">Free</div>
+        <div class="price-amt">$0 <span>forever</span></div>
+        <ul class="price-list">
+          <li>Auto-detect API keys, passwords, emails &amp; IPs</li>
+          <li>Pre-send review panel &amp; memory-only vault</li>
+          <li>Up to 25 custom terms &amp; 5 regex rules</li>
+          <li>15 built-in languages &amp; 1-click self-test</li>
+        </ul>
+      </div>
+      <a class="btn btn-secondary" href="../index.html#tools" data-i18n="btn_included">Included in Extension</a>
+    </div>
+      <div class="price-card featured">
+      <div>
+        <div class="price-tier">Lifetime Pro · One-Time</div>
+        <div class="price-amt">$5 <span>one-time</span></div>
+        <ul class="price-list">
+          <li>Up to 500 custom terms &amp; 50 regex rules</li>
+          <li>10 workspace profiles &amp; curated Rule Packs</li>
+          <li>Local .env / .log / .json / .csv file scrubber</li>
+          <li>Pay once via Polar — yours forever</li>
+        </ul>
+      </div>
+      <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_z7EMQcHnuVoyGGdQdKeShtIIfddrVUuG9JTVU3yugRC" target="_blank" rel="noopener">Get $5 Lifetime License</a>
+    </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="card" style="flex-direction:row;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+      <div>
+        <h3 data-i18n="sec_privacy_arch">Privacy-First Architecture</h3>
+        <p style="margin-top:4px;">Prompts and secrets never leave your computer. Optional Lifetime license validation contacts api.polar.sh with your license key only.</p>
+      </div>
+      <a class="btn btn-secondary" href="privacy.html" data-i18n="btn_read_privacy">Read Full Privacy Policy</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div data-i18n="footer_copy">© 2026 TableLifter Studio · Local-first Chrome extensions</div>
+    <div class="footer-links">
+      <a href="../tablelifter/index.html">TableLifter</a>
+      <a href="../aichatbox/index.html">AI Chat Box</a>
+      <a href="../chemistudio/index.html">ChemiStudio</a>
+      <a href="../hushprompt/index.html">HushPrompt</a>
+      <a href="../privacy.html" data-i18n="footer_privacy_hub">Privacy Hub</a>
+      <a href="mailto:tiku8nitrr@gmail.com" data-i18n="footer_support">Support</a>
+    </div>
+  </div>
+</footer>
+<script src="../assets/i18n.js"></script>
+</body>
+</html>

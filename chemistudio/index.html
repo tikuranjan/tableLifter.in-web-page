@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ChemiStudio — TableLifter Studio</title>
+  <meta name="description" content="Sketch chemical structures and reactions, convert SMILES, compute MW/cLogP/TPSA with bundled RDKit WASM, inspect 3D VSEPR models, and export SVG, PNG, MOL &amp; JSON." />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <style>
+    :root {
+      --accent: #a78bfa;
+      --accent-bg: rgba(167, 139, 250, 0.18);
+      --accent-border: #a78bfa55;
+      --glow-1: rgba(167, 139, 250, 0.18);
+    }
+  </style>
+</head>
+<body class="bg-glow">
+<header class="site-header">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-dot">TL</span>
+      <span>TableLifter Studio</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../tablelifter/index.html">TableLifter</a>
+      <a href="../aichatbox/index.html">AI Chat Box</a>
+      <a href="../chemistudio/index.html" class="active">ChemiStudio</a>
+      <a href="../hushprompt/index.html">HushPrompt</a>
+      <a href="../privacy.html" data-i18n="nav_privacy">Privacy</a>
+          <select id="tl-lang-select" class="lang-select" aria-label="Language"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt_BR">Português</option><option value="it">Italiano</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh_CN">简体中文</option><option value="ru">Русский</option><option value="ar">العربية</option><option value="tr">Türkçe</option><option value="id">Bahasa Indonesia</option><option value="vi">Tiếng Việt</option></select>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" style="border-top:none;">
+    <div style="margin-bottom:18px;">
+      <img src="../assets/icons/chemistudio.png" alt="ChemiStudio icon" style="width:72px;height:72px;border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,0.45);" />
+    </div>
+    <span class="eyebrow">2D & 3D Chemical Structure Editor · v2.2.8</span>
+    <h1 data-i18n-html="cs_h1">Draw 2D &amp; 3D molecules <span>right in Chrome</span>.</h1>
+    <p class="lead" data-i18n="cs_lead">Sketch chemical structures and reactions, convert SMILES, compute MW/cLogP/TPSA with bundled RDKit WASM, inspect 3D VSEPR models, and export SVG, PNG, MOL &amp; JSON.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#pricing">Get ChemiStudio</a>
+      <a class="btn btn-secondary" href="privacy.html" data-i18n="btn_privacy_policy">Privacy Policy</a>
+    </div>
+    <div class="pill-strip">
+      <span class="pill">2D Structure & Reactions</span>
+      <span class="pill">Bundled RDKit WASM</span>
+      <span class="pill">3D VSEPR Viewer</span>
+      <span class="pill">SMILES & PubChem</span>
+      <span class="pill">SVG / PNG / MOL / JSON</span>
+      <span class="pill">$5 Lifetime</span>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="sec-head">
+      <h2 data-i18n="sec_features">Key Capabilities</h2>
+      <p data-i18n="sec_features_sub">Engineered to run locally inside Chrome with zero cloud dependencies.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card"><h3 data-i18n="cs_f1_t">Fast 2D Structure Editor</h3><p data-i18n="cs_f1_d">Draw rings, chains, stereobonds, charges, arrows, and full reaction schemes with keyboard shortcuts.</p></div>
+      <div class="card"><h3 data-i18n="cs_f2_t">Offline RDKit WASM Engine</h3><p data-i18n="cs_f2_d">Compute molecular weight, exact mass, formula, cLogP, TPSA, and canonical SMILES locally without a server.</p></div>
+      <div class="card"><h3 data-i18n="cs_f3_t">Interactive 3D VSEPR</h3><p data-i18n="cs_f3_d">Inspect molecular geometry and bond angles in 3D directly inside the studio.</p></div>
+      <div class="card"><h3 data-i18n="cs_f4_t">PubChem &amp; COCONUT Lookup</h3><p data-i18n="cs_f4_d">Optionally fetch structures by name, CAS, or natural product ID when you want instant templates.</p></div>
+      <div class="card"><h3 data-i18n="cs_f5_t">Publication-Ready Export</h3><p data-i18n="cs_f5_d">Export crisp vector SVG, high-resolution PNG, standard MOL files, or JSON for Excel, Zoho Sheet &amp; Docs.</p></div>
+      <div class="card"><h3 data-i18n="cs_f6_t">Accessible &amp; Multilingual</h3><p data-i18n="cs_f6_d">WCAG-conscious interface with 15 languages including English, Hindi, Tamil, Spanish, Japanese, and Arabic.</p></div>
+    </div>
+  </section>
+
+
+  <section id="how-to-use">
+    <div class="sec-head">
+      <h2 data-i18n="sec_howto">How to Use ChemiStudio</h2>
+      <p>Sketch, analyze, and export publication-ready chemical structures in seconds.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <span class="step-num">1</span>
+        <h3 data-i18n="cs_s1_t">Draw or Import</h3>
+        <p data-i18n="cs_s1_d">Open ChemiStudio from the Chrome toolbar to sketch 2D rings, bonds, and reactions — or paste a SMILES/InChI string or look up a name via PubChem.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">2</span>
+        <h3 data-i18n="cs_s2_t">Inspect Properties</h3>
+        <p data-i18n="cs_s2_d">View live molecular weight, exact mass, formula, cLogP, and TPSA computed offline by the bundled RDKit WASM engine, and add compounds to your SAR table.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">3</span>
+        <h3 data-i18n="cs_s3_t">Snip &amp; Lens (Optional)</h3>
+        <p data-i18n="cs_s3_d">Use <em>Snip Molecule from Page</em> to trace/convert a structure image, or highlight any chemical name/SMILES on a webpage to inspect it with Chemistry Lens.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">4</span>
+        <h3 data-i18n="cs_s4_t">3D VSEPR &amp; Export</h3>
+        <p data-i18n="cs_s4_d">Switch to the 3D VSEPR viewer to inspect geometry, then export crisp SVG, high-DPI PNG, MOL, or JSON for papers, Excel, Zoho Sheet, or Google Docs.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="limitations">
+    <div class="sec-head">
+      <h2 data-i18n="sec_limits">Limitations &amp; Scope</h2>
+      <p>Clear boundaries between offline engine features and optional web lookups.</p>
+    </div>
+    <div class="limits-box">
+      <ul class="limits-list">
+        <li data-i18n-html="cs_lim_1"><strong>Online-Only Lookups:</strong> Core drawing and RDKit WASM calculations are 100% offline, but PubChem name lookup, Chemistry Lens, and DECIMER image-to-SMILES require an internet connection.</li>
+        <li data-i18n-html="cs_lim_2"><strong>Image Recognition (DECIMER):</strong> Auto-converting snipped images works best on clean 2D skeletal diagrams; hand-drawn or cluttered figures may require minor bond edits.</li>
+        <li data-i18n-html="cs_lim_3"><strong>3D VSEPR Scope:</strong> Designed for fast educational and visualization geometry rather than quantum-mechanical energy minimization or macromolecular protein folding.</li>
+        <li data-i18n-html="cs_lim_4"><strong>Free vs. Lifetime ($5):</strong> 2D drawing, SMILES conversion, property calculation, and standard PNG/MOL export are free. 3D VSEPR, publication SVG, and advanced Pro tools unlock with the $5 one-time license.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="sec-head">
+      <h2 data-i18n="sec_pricing">Simple, Transparent Pricing</h2>
+      <p data-i18n="sec_pricing_sub">Start free immediately. Upgrade anytime via Polar with instant license key delivery.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card">
+      <div>
+        <div class="price-tier">Free</div>
+        <div class="price-amt">$0 <span>forever</span></div>
+        <ul class="price-list">
+          <li>2D chemical structure &amp; reaction editor</li>
+          <li>SMILES / InChI conversion (RDKit WASM)</li>
+          <li>MW, cLogP, TPSA &amp; formula calculator</li>
+          <li>Standard PNG &amp; MOL export</li>
+        </ul>
+      </div>
+      <a class="btn btn-secondary" href="../index.html#tools" data-i18n="btn_included">Included in Extension</a>
+    </div>
+      <div class="price-card featured">
+      <div>
+        <div class="price-tier">Lifetime Pro · One-Time</div>
+        <div class="price-amt">$5 <span>one-time</span></div>
+        <ul class="price-list">
+          <li>3D VSEPR interactive viewer</li>
+          <li>Publication-ready SVG &amp; high-DPI export</li>
+          <li>ChemLens screen snip &amp; advanced templates</li>
+          <li>Pay once via Polar — yours forever</li>
+        </ul>
+      </div>
+      <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_z7EMQcHnuVoyGGdQdKeShtIIfddrVUuG9JTVU3yugRC" target="_blank" rel="noopener">Get $5 Lifetime License</a>
+    </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="card" style="flex-direction:row;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+      <div>
+        <h3 data-i18n="sec_privacy_arch">Privacy-First Architecture</h3>
+        <p style="margin-top:4px;">RDKit WASM runs 100% locally in your browser. External requests occur only when you trigger a PubChem/COCONUT lookup or activate a Polar license.</p>
+      </div>
+      <a class="btn btn-secondary" href="privacy.html" data-i18n="btn_read_privacy">Read Full Privacy Policy</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div data-i18n="footer_copy">© 2026 TableLifter Studio · Local-first Chrome extensions</div>
+    <div class="footer-links">
+      <a href="../tablelifter/index.html">TableLifter</a>
+      <a href="../aichatbox/index.html">AI Chat Box</a>
+      <a href="../chemistudio/index.html">ChemiStudio</a>
+      <a href="../hushprompt/index.html">HushPrompt</a>
+      <a href="../privacy.html" data-i18n="footer_privacy_hub">Privacy Hub</a>
+      <a href="mailto:tiku8nitrr@gmail.com" data-i18n="footer_support">Support</a>
+    </div>
+  </div>
+</footer>
+<script src="../assets/i18n.js"></script>
+</body>
+</html>

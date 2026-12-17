@@ -1,786 +1,192 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TableLifter Studio — Offline Spreadsheet Studio &amp; Web/PDF/OCR Table Extractor</title>
-  <meta name="description" content="Capture web tables, multi-page PDFs, and OCR screenshots into a complete offline spreadsheet studio with 100+ Excel-compatible formulas, Pivot Builder, Chart Studio, Chem Studio, and 5M+ row support." />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TableLifter Studio — TableLifter Studio</title>
+  <meta name="description" content="Extract tables from live web pages, digital PDFs, and scanned images (OCR) into a full grid with formulas, pivot tables, charts, and styled Excel/PDF export." />
+  <link rel="stylesheet" href="../assets/style.css" />
   <style>
     :root {
-      --bg: #ffffff;
-      --surface: #f8fafc;
-      --border: #e2e8f0;
-      --text: #0f172a;
-      --muted: #475569;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --primary-soft: #eff6ff;
-      --success: #10b981;
-      --radius: 12px;
-      --max-w: 1120px;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      color: var(--text);
-      background: var(--bg);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    a { color: inherit; text-decoration: none; }
-
-    .container {
-      width: 100%;
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    /* Header */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 68px;
-      gap: 16px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 1.18rem;
-      letter-spacing: -0.02em;
-    }
-
-    .brand-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      background: var(--primary);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      font-size: 0.94rem;
-      color: var(--muted);
-      font-weight: 500;
-    }
-
-    .nav-links a:hover { color: var(--text); }
-
-    /* Buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 20px;
-      border-radius: 9px;
-      font-weight: 600;
-      font-size: 0.94rem;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: all 0.18s ease;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
-    .btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
-
-    .btn-outline {
-      background: #fff;
-      color: var(--text);
-      border-color: var(--border);
-    }
-    .btn-outline:hover { background: var(--surface); border-color: #cbd5e1; }
-
-    /* Hero */
-    .hero {
-      padding: 78px 0 60px;
-      text-align: center;
-      background: radial-gradient(circle at top, #eff6ff 0%, #ffffff 62%);
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-size: 0.84rem;
-      font-weight: 700;
-      margin-bottom: 18px;
-      border: 1px solid #bfdbfe;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.15rem, 4.8vw, 3.35rem);
-      line-height: 1.14;
-      letter-spacing: -0.03em;
-      max-width: 860px;
-      margin: 0 auto 18px;
-    }
-
-    .hero p {
-      font-size: 1.1rem;
-      color: var(--muted);
-      max-width: 690px;
-      margin: 0 auto 28px;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 12px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-bottom: 44px;
-    }
-
-    /* Visual Mockup */
-    .mockup {
-      max-width: 840px;
-      margin: 0 auto;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      box-shadow: 0 20px 45px -15px rgba(15, 23, 42, 0.12);
-      overflow: hidden;
-      text-align: left;
-    }
-
-    .mockup-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 16px;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      font-size: 0.84rem;
-      color: var(--muted);
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .dots { display: flex; gap: 6px; }
-    .dots span { width: 10px; height: 10px; border-radius: 50%; background: #cbd5e1; }
-
-    .mockup-body { padding: 20px; overflow-x: auto; }
-
-    .demo-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.89rem;
-    }
-
-    .demo-table th, .demo-table td {
-      padding: 10px 14px;
-      border: 1px solid var(--border);
-    }
-
-    .demo-table th {
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-weight: 700;
-    }
-
-    .mockup-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding: 14px 20px;
-      background: #f8fafc;
-      border-top: 1px solid var(--border);
-      font-size: 0.84rem;
-    }
-
-    .pill-group { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pill {
-      padding: 5px 10px;
-      border-radius: 6px;
-      background: #fff;
-      border: 1px solid var(--border);
-      font-weight: 600;
-      font-size: 0.79rem;
-      color: var(--text);
-    }
-
-    /* Sections */
-    section { padding: 72px 0; }
-    .section-alt {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .section-head {
-      text-align: center;
-      max-width: 660px;
-      margin: 0 auto 44px;
-    }
-
-    .section-head h2 {
-      font-size: clamp(1.7rem, 3.2vw, 2.3rem);
-      letter-spacing: -0.02em;
-      margin-bottom: 10px;
-    }
-
-    .section-head p { color: var(--muted); }
-
-    /* Grids */
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 22px;
-    }
-
-    .card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 26px;
-    }
-
-    .card-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      display: grid;
-      place-items: center;
-      margin-bottom: 16px;
-      font-weight: 800;
-      font-size: 0.95rem;
-    }
-
-    .card h3 { font-size: 1.08rem; margin-bottom: 8px; }
-    .card p { color: var(--muted); font-size: 0.94rem; }
-
-    /* Pricing */
-    .pricing-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 22px;
-      max-width: 1020px;
-      margin: 0 auto;
-    }
-
-    .price-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 30px;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .price-card.featured {
-      border: 2px solid var(--primary);
-      box-shadow: 0 14px 30px -12px rgba(37, 99, 235, 0.22);
-    }
-
-    .price-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .price-tag {
-      font-size: 2.25rem;
-      font-weight: 800;
-      margin: 12px 0 4px;
-      letter-spacing: -0.03em;
-    }
-
-    .price-unit {
-      font-size: 0.98rem;
-      font-weight: 500;
-      color: var(--muted);
-    }
-
-    .price-sub {
-      color: var(--muted);
-      font-size: 0.89rem;
-      margin-bottom: 20px;
-    }
-
-    .feature-list {
-      list-style: none;
-      margin-bottom: 26px;
-      flex-grow: 1;
-    }
-
-    .feature-list li {
-      padding: 6px 0;
-      font-size: 0.93rem;
-      color: var(--muted);
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .check { color: var(--success); font-weight: 800; }
-
-    /* FAQ */
-    .faq-list {
-      max-width: 760px;
-      margin: 0 auto;
-      display: grid;
-      gap: 12px;
-    }
-
-    .faq-item {
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: #fff;
-      overflow: hidden;
-    }
-
-    .faq-q {
-      width: 100%;
-      text-align: left;
-      background: none;
-      border: none;
-      padding: 18px 20px;
-      font-size: 0.99rem;
-      font-weight: 600;
-      color: var(--text);
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .faq-a {
-      display: none;
-      padding: 0 20px 18px;
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-
-    .faq-item.open .faq-a { display: block; }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 36px 0;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .footer-note {
-      margin-top: 14px;
-      font-size: 0.8rem;
-      color: #64748b;
-    }
-
-    .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
-    .footer-links button {
-      background: none;
-      border: none;
-      color: var(--muted);
-      font: inherit;
-      cursor: pointer;
-    }
-    .footer-links button:hover, .footer-links a:hover { color: var(--text); }
-
-    /* Legal Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      display: none;
-      place-items: center;
-      padding: 20px;
-      z-index: 100;
-    }
-
-    .modal-backdrop.show { display: grid; }
-
-    .modal {
-      background: #fff;
-      max-width: 600px;
-      width: 100%;
-      max-height: 80vh;
-      overflow-y: auto;
-      border-radius: 14px;
-      padding: 28px;
-    }
-
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-
-    .close-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      width: 32px;
-      height: 32px;
-      cursor: pointer;
-      font-size: 1.1rem;
-    }
-
-    .modal p { color: var(--muted); margin-bottom: 12px; font-size: 0.94rem; }
-
-    @media (max-width: 720px) {
-      .nav-links a:not(.btn) { display: none; }
-      .hero { padding: 56px 0 44px; }
+      --accent: #38bdf8;
+      --accent-bg: rgba(56, 189, 248, 0.16);
+      --accent-border: #38bdf855;
+      --glow-1: rgba(56, 189, 248, 0.16);
     }
   </style>
 </head>
-<body>
+<body class="bg-glow">
+<header class="site-header">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-dot">TL</span>
+      <span>TableLifter Studio</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../tablelifter/index.html" class="active">TableLifter</a>
+      <a href="../aichatbox/index.html">AI Chat Box</a>
+      <a href="../chemistudio/index.html">ChemiStudio</a>
+      <a href="../hushprompt/index.html">HushPrompt</a>
+      <a href="../privacy.html" data-i18n="nav_privacy">Privacy</a>
+          <select id="tl-lang-select" class="lang-select" aria-label="Language"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt_BR">Português</option><option value="it">Italiano</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh_CN">简体中文</option><option value="ru">Русский</option><option value="ar">العربية</option><option value="tr">Türkçe</option><option value="id">Bahasa Indonesia</option><option value="vi">Tiếng Việt</option></select>
+    </nav>
+  </div>
+</header>
 
-  <!-- Header -->
-  <header>
-    <div class="container nav">
-      <a href="/tablelifter/" class="brand">
-        <span class="brand-icon" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
-            <path d="M3 9h18M3 15h18M9 3v18"></path>
-          </svg>
-        </span>
-        TableLifter Studio
-      </a>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#features">Features</a>
-        <a href="#how-it-works">How It Works</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#faq">FAQ</a>
-        <a href="/tablelifter/privacy.html">Privacy</a>
-        <a href="#pricing" class="btn btn-primary">Get Started</a>
-      </nav>
+<main class="wrap">
+  <section class="hero" style="border-top:none;">
+    <div style="margin-bottom:18px;">
+      <img src="../assets/icons/tablelifter.png" alt="TableLifter Studio icon" style="width:72px;height:72px;border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,0.45);" />
     </div>
-  </header>
-
-  <!-- Hero -->
-  <section class="hero">
-    <div class="container">
-      <div class="badge">Offline Spreadsheet Studio • 7-Day Full Trial • 14 Languages</div>
-      <h1>Turn Any Web Table, PDF, or Screenshot into an Offline Spreadsheet Studio</h1>
-      <p>
-        Capture structured data from webpages, multi-page PDFs, and local OCR images—then clean, calculate with 100+ Excel-compatible formulas, pivot, chart, draw chemical structures, and export 100% locally in Chrome.
-      </p>
-      <div class="hero-actions">
-        <a href="#pricing" class="btn btn-primary">Start 7-Day Free Trial</a>
-        <a href="#features" class="btn btn-outline">Explore Studio Features</a>
-      </div>
-
-      <!-- Visual Preview -->
-      <div class="mockup">
-        <div class="mockup-bar">
-          <div class="dots"><span></span><span></span><span></span></div>
-          <span>TableLifter Studio v1.9 • 500K Editable Rows / 5M+ Virtual Mode</span>
-          <span style="color: var(--success); font-weight: 700;">100% Local</span>
-        </div>
-        <div class="mockup-body">
-          <table class="demo-table">
-            <thead>
-              <tr>
-                <th>Dataset / Workflow</th>
-                <th>Capture Source</th>
-                <th>Scale &amp; Speed</th>
-                <th>Studio Output</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Q4 Regional Sales</td>
-                <td>5,000,000-Row CSV</td>
-                <td>Byte-Offset Virtual Mode</td>
-                <td>Pivot Builder + KPI Dashboard</td>
-              </tr>
-              <tr>
-                <td>Clinical Compound Screen</td>
-                <td>Multi-Page PDF + OCR</td>
-                <td>Local PDF.js &amp; Tesseract</td>
-                <td>Chem Studio Structures in .XLSX</td>
-              </tr>
-              <tr>
-                <td>Supplier Price Catalog</td>
-                <td>Web Table + Auto-Pagination</td>
-                <td>Up to 100 Pages Stitched</td>
-                <td>XLOOKUP &amp; Google Drive Sync</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="mockup-footer">
-          <span style="color: var(--muted);">Built-in offline studios &amp; exports:</span>
-          <div class="pill-group">
-            <span class="pill">Multi-Sheet .XLSX / .ODS</span>
-            <span class="pill">Pivot &amp; Chart Studio</span>
-            <span class="pill">Chem &amp; DFD Studios</span>
-            <span class="pill">PDF / CSV / Google Drive</span>
-          </div>
-        </div>
-      </div>
+    <span class="eyebrow">Offline Spreadsheet & Table Extractor · v1.9.0</span>
+    <h1 data-i18n-html="tl_h1">Lift any table into an <span>offline spreadsheet studio</span>.</h1>
+    <p class="lead" data-i18n="tl_lead">Extract tables from live web pages, digital PDFs, and scanned images (OCR) into a full grid with formulas, pivot tables, charts, and styled Excel/PDF export.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#pricing">Get TableLifter Studio</a>
+      <a class="btn btn-secondary" href="privacy.html" data-i18n="btn_privacy_policy">Privacy Policy</a>
+    </div>
+    <div class="pill-strip">
+      <span class="pill">Web Table Picker</span>
+      <span class="pill">PDF & Tesseract OCR</span>
+      <span class="pill">Pivot Tables & Slicers</span>
+      <span class="pill">Chart Studio</span>
+      <span class="pill">Styled XLSX / PDF</span>
+      <span class="pill">100% Local</span>
     </div>
   </section>
 
-  <!-- Features -->
   <section id="features">
-    <div class="container">
-      <div class="section-head">
-        <h2>Capture, Analyze &amp; Visualize in One Offline Workspace</h2>
-        <p>No cloud uploads required. Every install unlocks all Pro studios free for 7 days, plus a forever-free core tier.</p>
+    <div class="sec-head">
+      <h2 data-i18n="sec_features">Key Capabilities</h2>
+      <p data-i18n="sec_features_sub">Engineered to run locally inside Chrome with zero cloud dependencies.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card"><h3 data-i18n="tl_f1_t">Web, PDF &amp; OCR Capture</h3><p data-i18n="tl_f1_d">Grab HTML tables, multi-page PDF tables, or crop scanned images with built-in Tesseract.js OCR.</p></div>
+      <div class="card"><h3 data-i18n="tl_f2_t">Full Formula Engine</h3><p data-i18n="tl_f2_d">Evaluate Excel-compatible formulas, custom number formats, conditional formatting, and data validation locally.</p></div>
+      <div class="card"><h3 data-i18n="tl_f3_t">Pivot Builder &amp; Charts</h3><p data-i18n="tl_f3_d">Summarize large datasets with drag-and-drop pivots, interactive slicers, and Chart.js dashboards.</p></div>
+      <div class="card"><h3 data-i18n="tl_f4_t">Rich Export Options</h3><p data-i18n="tl_f4_d">Export styled .xlsx workbooks, encrypted/Unicode PDFs, CSV, or save directly to your Google Drive.</p></div>
+      <div class="card"><h3 data-i18n="tl_f5_t">Financial &amp; Analyst Tools</h3><p data-i18n="tl_f5_d">Built-in US 10-Q adapter, financial modeling helpers, DFD diagrams, and command palette shortcuts.</p></div>
+      <div class="card"><h3 data-i18n="tl_f6_t">Offline-First Privacy</h3><p data-i18n="tl_f6_d">All parsing, OCR, and calculations run locally in Chrome with zero data uploaded to external servers.</p></div>
+    </div>
+  </section>
+
+
+  <section id="how-to-use">
+    <div class="sec-head">
+      <h2 data-i18n="sec_howto">How to Use TableLifter Studio</h2>
+      <p>Go from raw web page, PDF, or scanned image to a clean workbook in four steps.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <span class="step-num">1</span>
+        <h3 data-i18n="tl_s1_t">Pick Your Source</h3>
+        <p data-i18n="tl_s1_d">Click the TableLifter icon on any webpage to launch the visual Table Picker, or open the Studio to drop in a PDF, CSV, or scanned image.</p>
       </div>
-      <div class="grid-3">
-        <div class="card">
-          <div class="card-icon">01</div>
-          <h3>Web, Auto-Pagination, PDF &amp; Image OCR</h3>
-          <p>Highlight any HTML table or repeating list with the Interactive Table Picker, follow "Next" links up to 100 pages, or extract tables from PDFs and screenshots locally.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">02</div>
-          <h3>Full Offline Spreadsheet Engine</h3>
-          <p>Calculate with 100+ Excel-compatible formulas (VLOOKUP, XLOOKUP, INDEX/MATCH, SUMIFS, dynamic spills), multi-sheet tabs, slicers, conditional formatting, and freeze panes.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">03</div>
-          <h3>500K Editable &amp; 5M+ Virtual Rows</h3>
-          <p>Edit up to 500,000 rows (7 million cells) smoothly in grid mode, or open 2M–5M+ row CSV files on demand via Byte-Offset Virtual Mode without crashing Chrome.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">04</div>
-          <h3>Pivot Builder, Charts &amp; KPI Dashboard</h3>
-          <p>Summarize large datasets with drag-and-drop Pivot Tables, build bar, line, area, pie, scatter, and combo charts, and arrange executive KPI dashboards.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">05</div>
-          <h3>Built-In Chem Studio &amp; DFD Studio</h3>
-          <p>Draw 2D chemical structures and reactions, convert SMILES/Molfiles/names (with an offline compound library plus optional PubChem lookup), and embed structures into .xlsx/.ods cells.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">06</div>
-          <h3>14 Languages, Dark Mode &amp; Flexible Export</h3>
-          <p>Full UI localization in 14 languages (including RTL Arabic &amp; Urdu), local Ctrl+S file autosave, and export to XLSX, XLS, ODS, CSV, JSON, PDF, PNG, or Google Drive.</p>
-        </div>
+      <div class="step-card">
+        <span class="step-num">2</span>
+        <h3 data-i18n="tl_s2_t">Extract &amp; Preview</h3>
+        <p data-i18n="tl_s2_d">Select the detected table (or draw an OCR crop box on a scanned page). Review columns, merged cells, and data types before importing.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">3</span>
+        <h3 data-i18n="tl_s3_t">Analyze Offline</h3>
+        <p data-i18n="tl_s3_d">Use the built-in formula bar, Pivot Builder, slicers, conditional formatting, and Chart Studio directly inside your browser.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">4</span>
+        <h3 data-i18n="tl_s4_t">Export Anywhere</h3>
+        <p data-i18n="tl_s4_d">Download styled .xlsx workbooks, encrypted/Unicode PDFs, CSV, or export directly to your own Google Drive.</p>
       </div>
     </div>
   </section>
 
-  <!-- How It Works -->
-  <section id="how-it-works" class="section-alt">
-    <div class="container">
-      <div class="section-head">
-        <h2>How It Works</h2>
-        <p>From raw webpage, PDF, or CSV to finished workbook in three steps.</p>
-      </div>
-      <div class="grid-3">
-        <div class="card">
-          <h3>1. Capture or Import Anywhere</h3>
-          <p>Click <strong>Pick Table</strong> on any webpage, grab all tables in the active tab, paste from clipboard, or drop XLSX, CSV, JSON, PDF, or image files.</p>
-        </div>
-        <div class="card">
-          <h3>2. Clean, Calculate &amp; Model</h3>
-          <p>Filter, sort, run formulas, build Pivot Tables, design charts, or draw chemical structures and data-flow diagrams directly inside your sheets.</p>
-        </div>
-        <div class="card">
-          <h3>3. Save Locally or Export</h3>
-          <p>Link a local file for direct Ctrl+S saving, export to XLSX, ODS, CSV, PDF, or PNG, or back up directly to your own Google Drive.</p>
-        </div>
-      </div>
+  <section id="limitations">
+    <div class="sec-head">
+      <h2 data-i18n="sec_limits">Limitations &amp; Scope</h2>
+      <p>What TableLifter Studio does and does not do so you know what to expect.</p>
+    </div>
+    <div class="limits-box">
+      <ul class="limits-list">
+        <li data-i18n-html="tl_lim_1"><strong>OCR Accuracy:</strong> Built-in Tesseract.js OCR works best on crisp, high-contrast scans. Skewed, handwritten, or low-resolution photos may need manual cleanup in the grid.</li>
+        <li data-i18n-html="tl_lim_2"><strong>Auth-Walled URLs:</strong> The Web URL &amp; Auto-Pagination importer fetches public pages. For logged-in portals, use the active-tab Table Picker instead.</li>
+        <li data-i18n-html="tl_lim_3"><strong>Browser Memory Limits:</strong> Because everything runs 100% locally in Chrome, extremely large files (hundreds of thousands of rows) depend on your device's available RAM.</li>
+        <li data-i18n-html="tl_lim_4"><strong>Free vs. Pro:</strong> Web table capture, formulas, and CSV export are free. PDF/OCR extraction, Pivot Builder, Chart Studio, and styled XLSX/PDF export require a Pro license.</li>
+      </ul>
     </div>
   </section>
 
-  <!-- Pricing -->
   <section id="pricing">
-    <div class="container">
-      <div class="section-head">
-        <h2>Simple, Transparent Pricing</h2>
-        <p>Start with a <strong>7-day full Pro trial</strong> on install. Continue on the Forever-Free tier or unlock all Pro studios anytime.</p>
+    <div class="sec-head">
+      <h2 data-i18n="sec_pricing">Simple, Transparent Pricing</h2>
+      <p data-i18n="sec_pricing_sub">Start free immediately. Upgrade anytime via Polar with instant license key delivery.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card">
+      <div>
+        <div class="price-tier">Free</div>
+        <div class="price-amt">$0 <span>forever</span></div>
+        <ul class="price-list">
+          <li>Web table picker &amp; instant capture</li>
+          <li>Offline spreadsheet grid &amp; formulas</li>
+          <li>CSV &amp; basic clipboard export</li>
+          <li>100% local processing</li>
+        </ul>
       </div>
-      <div class="pricing-grid">
-        <div class="price-card">
-          <h3>Free Forever</h3>
-          <div class="price-tag">$0 <span class="price-unit">/ forever</span></div>
-          <div class="price-sub">Core capture &amp; offline spreadsheet workspace</div>
-          <ul class="feature-list">
-            <li><span class="check">✓</span> Interactive web table picker &amp; clipboard paste</li>
-            <li><span class="check">✓</span> Multi-sheet grid editing, sorting &amp; column filters</li>
-            <li><span class="check">✓</span> Everyday spreadsheet formulas &amp; conditional formatting</li>
-            <li><span class="check">✓</span> CSV, TSV, JSON &amp; XLSX import + CSV export (up to 250 rows)</li>
-          </ul>
-          <a href="#how-it-works" class="btn btn-outline">Included on Install</a>
-        </div>
-
-        <div class="price-card">
-          <h3>Pro Monthly</h3>
-          <div class="price-tag">$4.99 <span class="price-unit">/ month</span></div>
-          <div class="price-sub">Billed monthly • Cancel anytime</div>
-          <ul class="feature-list">
-            <li><span class="check">✓</span> Multi-page PDF &amp; offline Image OCR table extraction</li>
-            <li><span class="check">✓</span> Auto-pagination capture (up to 100 pages) &amp; Web URL import</li>
-            <li><span class="check">✓</span> Pivot Builder, Chart Studio, KPI Dashboard, Chem &amp; DFD Studios</li>
-            <li><span class="check">✓</span> Unlimited XLSX, XLS, ODS, PDF, PNG &amp; Google Drive export</li>
-          </ul>
-          <a href="https://buy.polar.sh/polar_cl_Qz6GrLISsMTR2PqxvVx6o3uFNLn2bTO4IyUjP40stqY" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Subscribe Monthly →</a>
-        </div>
-
-        <div class="price-card featured">
-          <div class="price-head">
-            <h3>Pro Annual</h3>
-            <span class="badge" style="margin:0; font-size:0.74rem;">Best Value • Save 50%</span>
-          </div>
-          <div class="price-tag">$29.99 <span class="price-unit">/ year</span></div>
-          <div class="price-sub">$2.50/mo • Billed annually</div>
-          <ul class="feature-list">
-            <li><span class="check">✓</span> Everything in Pro Monthly unlocked</li>
-            <li><span class="check">✓</span> Save 50% compared to monthly billing</li>
-            <li><span class="check">✓</span> Advanced array &amp; financial formulas (XLOOKUP, FILTER, IRR, NPV)</li>
-            <li><span class="check">✓</span> Instant license key delivery &amp; Polar Customer Portal access</li>
-          </ul>
-          <a href="https://buy.polar.sh/polar_cl_9YfjFEm3XGSForPxN85H19aLHcR6vBEXFlbJn0tcEwq" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Subscribe Annually →</a>
-        </div>
+      <a class="btn btn-secondary" href="../index.html#tools" data-i18n="btn_included">Included in Extension</a>
+    </div>
+      <div class="price-card">
+      <div>
+        <div class="price-tier">Pro Monthly</div>
+        <div class="price-amt">Monthly <span>via Polar</span></div>
+        <ul class="price-list">
+          <li>PDF &amp; OCR scanned table extraction</li>
+          <li>Pivot tables, slicers &amp; Chart Studio</li>
+          <li>Styled XLSX, password-protected PDF &amp; Drive export</li>
+          <li>Financial statements &amp; Copilot commands</li>
+        </ul>
       </div>
+      <a class="btn btn-secondary" href="https://buy.polar.sh/polar_cl_Qz6GrLISsMTR2PqxvVx6o3uFNLn2bTO4IyUjP40stqY" target="_blank" rel="noopener">Get Monthly License</a>
+    </div>
+      <div class="price-card featured">
+      <div>
+        <div class="price-tier">Pro Annual · Best Value</div>
+        <div class="price-amt">Annual <span>via Polar</span></div>
+        <ul class="price-list">
+          <li>Everything in Pro Monthly</li>
+          <li>All future v1.x updates included</li>
+          <li>Priority email support</li>
+          <li>Instant license key activation</li>
+        </ul>
+      </div>
+      <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_9YfjFEm3XGSForPxN85H19aLHcR6vBEXFlbJn0tcEwq" target="_blank" rel="noopener">Get Annual License</a>
+    </div>
     </div>
   </section>
 
-  <!-- FAQ -->
-  <section id="faq" class="section-alt">
-    <div class="container">
-      <div class="section-head">
-        <h2>Frequently Asked Questions</h2>
+  <section>
+    <div class="card" style="flex-direction:row;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+      <div>
+        <h3 data-i18n="sec_privacy_arch">Privacy-First Architecture</h3>
+        <p style="margin-top:4px;">All tables, PDFs, and spreadsheets are processed locally in your browser. Optional Google Drive export uses drive.file scope only.</p>
       </div>
-      <div class="faq-list">
-        <div class="faq-item">
-          <button class="faq-q">How does the 7-day free trial work? <span>+</span></button>
-          <div class="faq-a">Install TableLifter Studio from the Chrome Web Store to automatically unlock every Pro studio (Pivot Builder, Chart Studio, KPI Dashboard, Chem Studio, DFD Studio, PDF/OCR extraction, and unlimited exports) for 7 days—no credit card required. Afterward, you can upgrade to Pro Monthly ($4.99/mo) or Pro Annual ($29.99/yr), or keep using the Forever-Free workspace.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q">Does TableLifter Studio send my files or spreadsheets to external servers? <span>+</span></button>
-          <div class="faq-a">No. Spreadsheet calculations, PDF parsing, local OCR, chemical structure drawing, and chart rendering run 100% locally inside your browser. Outbound requests occur only when you enter a public URL to fetch, confirm an optional PubChem structure lookup in Chem Studio, export to your own Google Drive, or verify a Pro license key.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q">How large of a CSV or spreadsheet can TableLifter Studio open? <span>+</span></button>
-          <div class="faq-a">You can load and edit up to 500,000 rows (7 million cells) directly in full grid mode. For massive 2,000,000 to 5,000,000+ row CSV files, TableLifter Studio automatically switches to Byte-Offset Virtual Mode so you can inspect the entire file smoothly without running out of browser memory.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q">Can I cancel my subscription anytime? <span>+</span></button>
-          <div class="faq-a">Yes. Subscriptions are processed by Polar.sh as Merchant of Record. You can cancel your Monthly or Annual plan anytime with one click via the Polar Customer Portal link in your receipt email—your Pro access stays active until the end of your current billing period.</div>
-        </div>
-      </div>
+      <a class="btn btn-secondary" href="privacy.html" data-i18n="btn_read_privacy">Read Full Privacy Policy</a>
     </div>
   </section>
+</main>
 
-  <!-- Footer -->
-  <footer>
-    <div class="container">
-      <div class="footer-inner">
-        <div>© 2026 TableLifter Studio (tablelifter.in). All rights reserved.</div>
-        <div class="footer-links">
-          <a href="mailto:tiku8nitrr@gmail.com">tiku8nitrr@gmail.com</a>
-          <a href="/tablelifter/privacy.html">Privacy Policy</a>
-          <button onclick="openModal('terms')">Terms of Service</button>
-          <button onclick="openModal('refund')">Refund Policy</button>
-        </div>
-      </div>
-      <div class="footer-note">
-        Excel is a trademark of the Microsoft group of companies. TableLifter Studio is an independent product and is not affiliated with or endorsed by Microsoft.
-      </div>
-    </div>
-  </footer>
-
-  <!-- Legal Modal -->
-  <div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this) closeModal()">
-    <div class="modal">
-      <div class="modal-head">
-        <h3 id="modalTitle">Policy</h3>
-        <button class="close-btn" onclick="closeModal()">×</button>
-      </div>
-      <div id="modalContent"></div>
+<footer>
+  <div class="wrap footer-inner">
+    <div data-i18n="footer_copy">© 2026 TableLifter Studio · Local-first Chrome extensions</div>
+    <div class="footer-links">
+      <a href="../tablelifter/index.html">TableLifter</a>
+      <a href="../aichatbox/index.html">AI Chat Box</a>
+      <a href="../chemistudio/index.html">ChemiStudio</a>
+      <a href="../hushprompt/index.html">HushPrompt</a>
+      <a href="../privacy.html" data-i18n="footer_privacy_hub">Privacy Hub</a>
+      <a href="mailto:tiku8nitrr@gmail.com" data-i18n="footer_support">Support</a>
     </div>
   </div>
-
-  <script>
-    // FAQ Accordion
-    document.querySelectorAll('.faq-q').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const item = btn.parentElement;
-        item.classList.toggle('open');
-        btn.querySelector('span').textContent = item.classList.contains('open') ? '−' : '+';
-      });
-    });
-
-    // Legal Modals
-    const policies = {
-      privacy: {
-        title: 'Privacy Policy',
-        html: `
-          <p><strong>Effective Date:</strong> December 15, 2026</p>
-          <p>TableLifter Studio processes webpage, PDF, OCR image, chemical structure, and spreadsheet data locally inside your browser. We do not collect, store, sell, or transmit your extracted tables or browsing history to external servers.</p>
-          <p>Subscription billing, cancellations, and license management are handled securely by Polar.sh as Merchant of Record. Full details are available at <a href="/tablelifter/privacy.html">tablelifter.in/tablelifter/privacy.html</a>.</p>
-          <p>Questions? Contact <strong>tiku8nitrr@gmail.com</strong>.</p>
-        `
-      },
-      terms: {
-        title: 'Terms of Service',
-        html: `
-          <p>By installing or using TableLifter Studio, you agree to use the software only for lawful purposes and in accordance with the terms of the websites you access.</p>
-          <p>TableLifter Studio is provided "as is" without warranties of any kind. Pro licenses are granted for individual use and may not be redistributed or resold.</p>
-        `
-      },
-      refund: {
-        title: 'Refund Policy',
-        html: `
-          <p>Every new user receives a full <strong>7-day free trial</strong> to test all Pro studios before subscribing.</p>
-          <p>If you are billed unexpectedly or experience a technical issue we cannot resolve, email <strong>tiku8nitrr@gmail.com</strong> within 7 days of your charge with your order number for a full refund.</p>
-        `
-      }
-    };
-
-    function openModal(type) {
-      document.getElementById('modalTitle').textContent = policies[type].title;
-      document.getElementById('modalContent').innerHTML = policies[type].html;
-      document.getElementById('modalBackdrop').classList.add('show');
-    }
-
-    function closeModal() {
-      document.getElementById('modalBackdrop').classList.remove('show');
-    }
-  </script>
+</footer>
+<script src="../assets/i18n.js"></script>
 </body>
 </html>
