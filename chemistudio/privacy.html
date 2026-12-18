@@ -1,150 +1,92 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ChemiStudio — Privacy Policy</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — ChemiStudio</title>
+  <link rel="stylesheet" href="../assets/style.css" />
   <style>
-    :root {
-      color-scheme: light dark;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --accent: #0f6b6c;
-      --border: #e2e8f0;
-      --code-bg: #f1f5f9;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0b161a;
-        --card: #0f1f24;
-        --text: #f1f5f9;
-        --muted: #94a3b8;
-        --accent: #5eead4;
-        --border: #1e3a40;
-        --code-bg: #13282e;
-      }
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 32px 16px 64px;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-    }
-    main {
-      max-width: 780px;
-      margin: 0 auto;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 36px 40px;
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
-    }
-    @media (max-width: 600px) {
-      main { padding: 24px 20px; }
-    }
-    h1 {
-      margin: 0 0 6px;
-      font-size: 28px;
-      color: var(--accent);
-      letter-spacing: -0.02em;
-    }
-    .updated {
-      margin: 0 0 24px;
-      font-size: 13.5px;
-      color: var(--muted);
-    }
-    h2 {
-      margin: 28px 0 10px;
-      font-size: 18px;
-      color: var(--accent);
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 6px;
-    }
-    p { margin: 0 0 14px; }
-    ul, ol { margin: 0 0 16px; padding-left: 22px; }
-    li { margin-bottom: 8px; }
-    code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.9em;
-      background: var(--code-bg);
-      padding: 2px 6px;
-      border-radius: 5px;
-    }
-    a {
-      color: var(--accent);
-      text-decoration: underline;
-      text-underline-offset: 2px;
-    }
-    a:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
+    :root { --accent: #a78bfa; }
   </style>
-  <style>.skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;z-index:100;background:#38bdf8;color:#06101d;font-weight:700;padding:10px 16px;border-radius:8px}.skip-link:focus{left:12px;top:12px;width:auto;height:auto;overflow:visible;outline:3px solid #f8fafc;outline-offset:2px}code{overflow-wrap:anywhere}</style>
 </head>
-<body>
+<body class="bg-glow">
 <a class="skip-link" href="#main-content">Skip to content</a>
-  <main id="main-content">
-    <h1>ChemiStudio — Privacy Policy</h1>
-    <p class="updated">Last updated: December 16, 2026</p>
-
-    <p>ChemiStudio is a Chrome extension for drawing, converting, and analysing chemical structures. This policy describes what data the extension handles, where it goes, and how long it is kept.</p>
-
-    <h2>Summary</h2>
-    <ul>
-      <li>ChemiStudio has no accounts, no analytics, no advertising, and no tracking.</li>
-      <li>Most data stays on your device.</li>
-      <li>Four features send data to external services, and only when you use them: image recognition, name lookup / Chemistry Lens, the PubChem link, and optional Pro license key verification via Polar.sh. Each is described below.</li>
-    </ul>
-
-    <h2>Data stored on your device</h2>
-    <ul>
-      <li><strong>Editor state:</strong> the last structure you worked on is saved in the browser's local storage (key <code>chem_studio_standalone_v1</code>) so it reappears when you reopen ChemiStudio.</li>
-      <li><strong>Library table:</strong> rows you add to the Structure &amp; Property Table are saved locally (key <code>chem_studio_prop_table_v1</code>).</li>
-      <li><strong>Preferences:</strong> your chosen language and light/dark theme (keys <code>chem_studio_lang</code> and <code>chem_studio_theme</code>).</li>
-      <li><strong>Pro license state (optional):</strong> if you purchase and activate a ChemiStudio Pro Lifetime license key, ChemiStudio stores the key, a masked display of it, the activation ID, the customer email, the product (benefit) ID, the activation date, and the last verification timestamp in the browser's extension storage (key <code>chem_studio_license_v1</code>). This lets Pro work offline. Pro is re-checked with Polar.sh each time ChemiStudio starts while you are online. If you are offline, Pro stays available for up to 14 days after the last successful check.</li>
-      <li><strong>Chemistry Lens queue:</strong> compounds you add from Chemistry Lens to the SAR table are held in extension storage (key <code>chem_studio_pending_sar</code>) until ChemiStudio opens and imports them; the queue is then cleared.</li>
-      <li><strong>Recent elements and journal style:</strong> your recently used periodic-table elements (key <code>chem_studio_recent_elems_v1</code>) and selected journal drawing style (key <code>chem_studio_journal_style_v1</code>).</li>
-      <li><strong>Snipped images:</strong> when you snip part of a page, the captured image is held in extension storage (key <code>chem_studio_pending_snip</code>) until ChemiStudio opens it. Any image not opened is deleted automatically within about one minute after five minutes have passed.</li>
-    </ul>
-    <p>You can delete all of this by clearing the extension's data or uninstalling the extension.</p>
-
-    <h2>Data sent to external services</h2>
-    <p>ChemiStudio sends data to external services only when you take the action described.</p>
-    <ol>
-      <li><strong>Image recognition (Auto-Convert).</strong> When you click <strong>Auto-Convert (DECIMER)</strong>, the image currently in the trace overlay is uploaded to <code>https://api.naturalproducts.net</code>, a third-party service that converts chemical structure images into SMILES text. The image is sent over HTTPS and is not sent anywhere else by ChemiStudio. Please review that service's own privacy terms.</li>
-      <li><strong>Name lookup, verification, and Chemistry Lens.</strong> When you type a chemical name and use <strong>From Name</strong> or <strong>Auto-Convert</strong>, or when you explicitly highlight text (a SMILES string, InChIKey, CAS number, or chemical name) while <strong>Chemistry Lens</strong> is active or via the right-click <strong>Inspect with ChemiStudio Lens</strong> menu, that query text is sent to the PubChem REST API at <code>https://pubchem.ncbi.nlm.nih.gov</code>, operated by the U.S. National Center for Biotechnology Information. PubChem's own privacy policy applies to that request.</li>
-      <li><strong>PubChem link.</strong> The <strong>PubChem</strong> button opens a PubChem search page in a new browser tab. This happens in your browser and is governed by PubChem's policy once the page loads.</li>
-      <li><strong>Pro license verification (Polar.sh).</strong> If you enter a ChemiStudio Pro license key, ChemiStudio sends only the license key, organization ID, and a generic OS label (e.g., <code>ChemiStudio Chrome (macOS)</code>) over HTTPS to <code>https://api.polar.sh</code> to activate, validate, or deactivate your device. Payment processing is handled directly by Polar.sh in a separate browser tab; ChemiStudio never sees or stores your payment details.</li>
-    </ol>
-    <p>ChemiStudio does not send your editor state, library table, preferences, or any other stored data to any service.</p>
-
-    <h2>Screen capture</h2>
-    <p>The <strong>Snip Molecule from Page</strong> feature captures the visible part of the active tab only after you start a snip and select an area. ChemiStudio does not capture the screen at any other time. A capture may include anything visible in that area, so avoid snipping sensitive content.</p>
-
-    <h2>Permissions and why they are needed</h2>
-    <ul>
-      <li><strong>activeTab:</strong> lets ChemiStudio capture the visible area of the tab you are viewing, only when you start a snip.</li>
-      <li><strong>scripting:</strong> lets ChemiStudio place the snip selection overlay or the on-demand Chemistry Lens inspector on the active tab when you explicitly activate it.</li>
-      <li><strong>alarms:</strong> runs a background check once a minute that deletes snipped images that were never opened, five minutes after capture.</li>
-      <li><strong>contextMenus:</strong> adds an optional right-click "Inspect with ChemiStudio Lens" menu item when you highlight text on a webpage.</li>
-      <li><strong>storage:</strong> holds a snipped image briefly, and stores your editor state and library table on your device.</li>
-      <li><strong>Host access to <code>api.naturalproducts.net</code>, <code>pubchem.ncbi.nlm.nih.gov</code>, and <code>api.polar.sh</code>:</strong> needed to make the requests described above.</li>
-    </ul>
-
-    <h2>Children</h2>
-    <p>ChemiStudio is not directed at children under 13 and does not knowingly collect personal information from anyone.</p>
-
-    <h2>Changes</h2>
-    <p>If this policy changes, the updated version will be posted at the same location and the "Last updated" date will be revised.</p>
-
-    <h2>Contact</h2>
-    <p>Questions or privacy requests: <a href="mailto:tiku8nitrr@gmail.com">tiku8nitrr@gmail.com</a></p>
-  </main>
+<header class="site-header">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-dot">TL</span>
+      <span>TableLifter Studio</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../tablelifter/index.html">TableLifter</a>
+      <a href="../aichatbox/index.html">AI Chat Box</a>
+      <a href="../chemistudio/index.html" class="active">ChemiStudio</a>
+      <a href="../hushprompt/index.html">HushPrompt</a>
+      <a href="../privacy.html" data-i18n="nav_privacy">Privacy</a>
+      <select id="tl-lang-select" class="lang-select" aria-label="Language"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt_BR">Português</option><option value="it">Italiano</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh_CN">简体中文</option><option value="ru">Русский</option><option value="ar">العربية</option><option value="tr">Türkçe</option><option value="id">Bahasa Indonesia</option><option value="vi">Tiếng Việt</option></select>
+    </nav>
+  </div>
+</header>
+<main id="main-content" class="wrap prose">
+  <p><a href="index.html" data-i18n="p_back_cs">← Back to ChemiStudio</a></p>
+  <h1 data-i18n="priv_cs_h1">Privacy Policy — ChemiStudio</h1>
+  <p class="meta" data-i18n="p_cs_meta">Last updated: December 16, 2026</p>
+  <p data-i18n="p_cs_intro">ChemiStudio is a Chrome extension for drawing, converting, and analysing chemical structures. This policy describes what data the extension handles, where it goes, and how long it is kept.</p>
+  <h2 data-i18n="priv_summary_h">Summary</h2>
+  <ul>
+    <li data-i18n="p_cs_s1">ChemiStudio has no accounts, no analytics, no advertising, and no tracking.</li>
+    <li data-i18n="p_cs_s2">Most data stays on your device.</li>
+    <li data-i18n="p_cs_s3">Four features send data to external services, and only when you use them: image recognition, name lookup / Chemistry Lens, the PubChem link, and optional Pro license key verification via Polar.sh. Each is described below.</li>
+  </ul>
+  <h2 data-i18n="p_cs_h1">Data stored on your device</h2>
+  <ul>
+    <li data-i18n-html="p_cs_l1"><strong>Editor state:</strong> the last structure you worked on is saved in local storage (<code>chem_studio_standalone_v1</code>) so it reappears when you reopen ChemiStudio.</li>
+    <li data-i18n-html="p_cs_l2"><strong>Library table:</strong> rows you add to the Structure &amp; Property Table are saved locally (<code>chem_studio_prop_table_v1</code>).</li>
+    <li data-i18n-html="p_cs_l3"><strong>Preferences:</strong> your chosen language and light/dark theme (<code>chem_studio_lang</code> and <code>chem_studio_theme</code>).</li>
+    <li data-i18n-html="p_cs_l4"><strong>Pro license state (optional):</strong> if you activate a ChemiStudio Pro Lifetime license key, ChemiStudio stores the license state locally (<code>chem_studio_license_v1</code>) so Pro works offline for up to 14 days between online checks with Polar.sh.</li>
+    <li data-i18n-html="p_cs_l5"><strong>Chemistry Lens queue:</strong> compounds added from Chemistry Lens to the SAR table are held briefly (<code>chem_studio_pending_sar</code>) until imported, then cleared.</li>
+    <li data-i18n-html="p_cs_l6"><strong>Recent elements &amp; journal style:</strong> recently used elements (<code>chem_studio_recent_elems_v1</code>) and journal style (<code>chem_studio_journal_style_v1</code>).</li>
+    <li data-i18n-html="p_cs_l7"><strong>Snipped images:</strong> captured page snips (<code>chem_studio_pending_snip</code>) are held until opened and automatically deleted after 5 minutes if unopened.</li>
+  </ul>
+  <p data-i18n="p_cs_del">You can delete all of this by clearing the extension's data or uninstalling the extension.</p>
+  <h2 data-i18n="p_cs_h2">Data sent to external services</h2>
+  <p data-i18n="p_cs_e0">ChemiStudio sends data to external services only when you take the action described:</p>
+  <ol>
+    <li data-i18n-html="p_cs_e1"><strong>Image recognition (Auto-Convert):</strong> uploads the trace overlay image over HTTPS to <code>https://api.naturalproducts.net</code> (DECIMER) to convert it into SMILES text.</li>
+    <li data-i18n-html="p_cs_e2"><strong>Name lookup &amp; Chemistry Lens:</strong> sends your queried chemical name, SMILES, InChIKey, or CAS number to the PubChem REST API (<code>https://pubchem.ncbi.nlm.nih.gov</code>).</li>
+    <li data-i18n-html="p_cs_e3"><strong>PubChem link:</strong> opens a PubChem search page in a new browser tab.</li>
+    <li data-i18n-html="p_cs_e4"><strong>Pro license verification (Polar.sh):</strong> sends only your license key, organization ID, and generic OS label to <code>https://api.polar.sh</code>. Payments are handled directly by Polar.sh.</li>
+  </ol>
+  <p data-i18n="p_cs_e5">ChemiStudio does not send your editor state, library table, preferences, or any other stored data to any service.</p>
+  <h2 data-i18n="p_cs_h3">Screen capture</h2>
+  <p data-i18n-html="p_cs_p3">The <strong>Snip Molecule from Page</strong> feature captures the visible part of the active tab only after you start a snip and select an area. ChemiStudio does not capture the screen at any other time.</p>
+  <h2 data-i18n="p_cs_h4">Permissions and why they are needed</h2>
+  <ul>
+    <li data-i18n-html="p_cs_pm1"><strong>activeTab:</strong> captures the visible area of the active tab only when you start a snip.</li>
+    <li data-i18n-html="p_cs_pm2"><strong>scripting:</strong> places the snip overlay or Chemistry Lens inspector on the active tab when activated.</li>
+    <li data-i18n-html="p_cs_pm3"><strong>alarms:</strong> automatically deletes unopened snipped images five minutes after capture.</li>
+    <li data-i18n-html="p_cs_pm4"><strong>contextMenus:</strong> adds the optional right-click "Inspect with ChemiStudio Lens" menu item.</li>
+    <li data-i18n-html="p_cs_pm5"><strong>storage:</strong> stores your editor state, library table, preferences, and temporary snips locally.</li>
+    <li data-i18n-html="p_cs_pm6"><strong>Host access (<code>api.naturalproducts.net</code>, <code>pubchem.ncbi.nlm.nih.gov</code>, <code>api.polar.sh</code>):</strong> needed for the optional requests described above.</li>
+  </ul>
+  <h2 data-i18n="p_cs_h5">Children & Changes</h2>
+  <p data-i18n="p_cs_p5">ChemiStudio is not directed at children under 13 and does not knowingly collect personal information. Any policy updates will be posted on this page with a revised date.</p>
+  <h2 data-i18n="priv_contact_h">Contact</h2>
+  <p data-i18n-html="p_contact_body">For support, billing, or privacy inquiries, contact <a href="mailto:tiku8nitrr@gmail.com">tiku8nitrr@gmail.com</a>.</p>
+</main>
+<footer>
+  <div class="wrap footer-inner">
+    <div data-i18n="footer_copy">© 2026 TableLifter Studio · Local-first Chrome extensions</div>
+    <div class="footer-links">
+      <a href="../tablelifter/index.html">TableLifter</a>
+      <a href="../aichatbox/index.html">AI Chat Box</a>
+      <a href="../chemistudio/index.html">ChemiStudio</a>
+      <a href="../hushprompt/index.html">HushPrompt</a>
+      <a href="../privacy.html" data-i18n="footer_privacy_hub">Privacy Hub</a>
+      <a href="mailto:tiku8nitrr@gmail.com" data-i18n="footer_support">Support</a>
+    </div>
+  </div>
+</footer>
+<script src="../assets/i18n.js"></script>
 </body>
 </html>

@@ -3,52 +3,59 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Privacy Policy — AI Chat Box Chrome Extension</title>
+  <title>Privacy Policy — AI Chat Box</title>
+  <link rel="stylesheet" href="../assets/style.css" />
   <style>
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: #0f172a;
-      color: #e2e8f0;
-      line-height: 1.7;
-    }
-    .wrap { max-width: 780px; margin: 0 auto; padding: 40px 24px 64px; }
-    a { color: #a5b4fc; }
-    h1 { color: #f8fafc; font-size: 30px; margin-bottom: 6px; }
-    h2 { color: #f8fafc; font-size: 20px; margin-top: 28px; }
-    .meta { color: #94a3b8; font-size: 14px; margin-bottom: 24px; }
-    .box {
-      background: #1e293b; border: 1px solid #334155;
-      border-radius: 12px; padding: 18px 20px; margin: 18px 0;
-    }
+    :root { --accent: #818cf8; }
   </style>
-  <style>.skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;z-index:100;background:#38bdf8;color:#06101d;font-weight:700;padding:10px 16px;border-radius:8px}.skip-link:focus{left:12px;top:12px;width:auto;height:auto;overflow:visible;outline:3px solid #f8fafc;outline-offset:2px}code{overflow-wrap:anywhere}</style>
 </head>
-<body>
+<body class="bg-glow">
 <a class="skip-link" href="#main-content">Skip to content</a>
-  <div id="main-content" class="wrap">
-    <p><a href="index.html">← Back to AI Chat Box</a></p>
-    <h1>Privacy Policy for AI Chat Box</h1>
-    <p class="meta">Effective Date: December 12, 2026 · Published by TableLifter (tablelifter.in)</p>
-
-    <div class="box">
-      <strong>Summary:</strong> AI Chat Box is a local-first Chrome extension. Your conversations, folders, bookmarks, and prompt templates are stored locally in your browser and are never transmitted to or stored on any server operated by us.
-    </div>
-
-    <h2>1. Data Stored Locally on Your Device</h2>
-    <p>When you use AI Chat Box on supported AI websites (ChatGPT, Claude, Gemini, Grok, Microsoft Copilot, Perplexity, DeepSeek, Mistral, and Poe), conversation text, message bookmarks, folders, prompt templates, and extension settings are saved locally in Chrome's <code>chrome.storage.local</code> storage on your device. We do not collect analytics, telemetry, or browsing history.</p>
-
-    <h2>2. Optional Google Drive Integration</h2>
-    <p>If you choose to connect Google Drive, AI Chat Box requests only the narrow <code>https://www.googleapis.com/auth/drive.file</code> OAuth scope. This restricts access strictly to files and folders created by AI Chat Box itself (inside your <code>AI Chat Box</code> folder). Optional workspace backups can be encrypted client-side with AES-256-GCM using your passphrase before upload; your passphrase is never saved or transmitted.</p>
-
-    <h2>3. Subscription &amp; License Verification (Polar.sh)</h2>
-    <p>Payments and subscription management are handled by Polar.sh as Merchant of Record. If you activate an AI Chat Box Pro license key, the extension sends only your license key and our public Polar Organization ID to <code>api.polar.sh</code> to verify license validity. No conversation content, prompts, or personal browsing data are ever sent to Polar.sh.</p>
-
-    <h2>4. Data Deletion &amp; Control</h2>
-    <p>You can delete individual chats, clear stored media attachments, remove all extension data via Chrome's extension storage settings, or revoke Google Drive access anytime in your Google Account security settings.</p>
-
-    <h2>5. Contact</h2>
-    <p>For support, billing, or privacy inquiries, contact <a href="mailto:tiku8nitrr@gmail.com">tiku8nitrr@gmail.com</a>.</p>
+<header class="site-header">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-dot">TL</span>
+      <span>TableLifter Studio</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../tablelifter/index.html">TableLifter</a>
+      <a href="../aichatbox/index.html" class="active">AI Chat Box</a>
+      <a href="../chemistudio/index.html">ChemiStudio</a>
+      <a href="../hushprompt/index.html">HushPrompt</a>
+      <a href="../privacy.html" data-i18n="nav_privacy">Privacy</a>
+      <select id="tl-lang-select" class="lang-select" aria-label="Language"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt_BR">Português</option><option value="it">Italiano</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh_CN">简体中文</option><option value="ru">Русский</option><option value="ar">العربية</option><option value="tr">Türkçe</option><option value="id">Bahasa Indonesia</option><option value="vi">Tiếng Việt</option></select>
+    </nav>
   </div>
+</header>
+<main id="main-content" class="wrap prose">
+  <p><a href="index.html" data-i18n="p_back_acb">← Back to AI Chat Box</a></p>
+  <h1 data-i18n="priv_acb_h1">Privacy Policy — AI Chat Box</h1>
+  <p class="meta" data-i18n="p_acb_meta">Effective Date: December 12, 2026 · Published by TableLifter (tablelifter.in)</p>
+  <div class="card" style="margin:18px 0 28px;" data-i18n-html="p_acb_sum"><strong>Summary:</strong> AI Chat Box is a local-first Chrome extension. Your conversations, folders, bookmarks, and prompt templates are stored locally in your browser and are never transmitted to or stored on any server operated by us.</div>
+  <h2 data-i18n="p_acb_h1">1. Data Stored Locally on Your Device</h2>
+  <p data-i18n-html="p_acb_p1">When you use AI Chat Box on supported AI websites (ChatGPT, Claude, Gemini, Grok, Microsoft Copilot, Perplexity, DeepSeek, Mistral, and Poe), conversation text, message bookmarks, folders, prompt templates, and extension settings are saved locally in Chrome's <code>chrome.storage.local</code> storage on your device. We do not collect analytics, telemetry, or browsing history.</p>
+  <h2 data-i18n="p_acb_h2">2. Optional Google Drive Integration</h2>
+  <p data-i18n-html="p_acb_p2">If you choose to connect Google Drive, AI Chat Box requests only the narrow <code>https://www.googleapis.com/auth/drive.file</code> OAuth scope. This restricts access strictly to files and folders created by AI Chat Box itself (inside your <code>AI Chat Box</code> folder). Optional workspace backups can be encrypted client-side with AES-256-GCM using your passphrase before upload; your passphrase is never saved or transmitted.</p>
+  <h2 data-i18n="p_acb_h3">3. Subscription & License Verification (Polar.sh)</h2>
+  <p data-i18n-html="p_acb_p3">Payments and subscription management are handled by Polar.sh as Merchant of Record. If you activate an AI Chat Box Pro license key, the extension sends only your license key and our public Polar Organization ID to <code>api.polar.sh</code> to verify license validity. No conversation content, prompts, or personal browsing data are ever sent to Polar.sh.</p>
+  <h2 data-i18n="p_acb_h4">4. Data Deletion & Control</h2>
+  <p data-i18n="p_acb_p4">You can delete individual chats, clear stored media attachments, remove all extension data via Chrome's extension storage settings, or revoke Google Drive access anytime in your Google Account security settings.</p>
+  <h2 data-i18n="priv_contact_h">Contact</h2>
+  <p data-i18n-html="p_contact_body">For support, billing, or privacy inquiries, contact <a href="mailto:tiku8nitrr@gmail.com">tiku8nitrr@gmail.com</a>.</p>
+</main>
+<footer>
+  <div class="wrap footer-inner">
+    <div data-i18n="footer_copy">© 2026 TableLifter Studio · Local-first Chrome extensions</div>
+    <div class="footer-links">
+      <a href="../tablelifter/index.html">TableLifter</a>
+      <a href="../aichatbox/index.html">AI Chat Box</a>
+      <a href="../chemistudio/index.html">ChemiStudio</a>
+      <a href="../hushprompt/index.html">HushPrompt</a>
+      <a href="../privacy.html" data-i18n="footer_privacy_hub">Privacy Hub</a>
+      <a href="mailto:tiku8nitrr@gmail.com" data-i18n="footer_support">Support</a>
+    </div>
+  </div>
+</footer>
+<script src="../assets/i18n.js"></script>
 </body>
 </html>

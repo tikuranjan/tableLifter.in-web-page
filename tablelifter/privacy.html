@@ -3,72 +3,62 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Privacy Policy — TableLifter Studio Chrome Extension</title>
+  <title>Privacy Policy — TableLifter Studio</title>
+  <link rel="stylesheet" href="../assets/style.css" />
   <style>
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: #ffffff;
-      color: #0f172a;
-      line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
-    }
-    .wrap { max-width: 780px; margin: 0 auto; padding: 40px 24px 64px; }
-    a { color: #2563eb; text-decoration: none; font-weight: 500; }
-    a:hover { text-decoration: underline; }
-    h1 { color: #0f172a; font-size: 30px; margin-bottom: 6px; letter-spacing: -0.02em; }
-    h2 { color: #0f172a; font-size: 20px; margin-top: 28px; }
-    p { color: #475569; }
-    code {
-      background: #f1f5f9;
-      padding: 2px 6px;
-      border-radius: 5px;
-      font-size: 0.9em;
-      color: #0f172a;
-    }
-    .meta { color: #64748b; font-size: 14px; margin-bottom: 24px; }
-    .box {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-left: 4px solid #2563eb;
-      border-radius: 12px;
-      padding: 18px 20px;
-      margin: 18px 0;
-      color: #334155;
-    }
+    :root { --accent: #38bdf8; }
   </style>
-  <style>.skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;z-index:100;background:#38bdf8;color:#06101d;font-weight:700;padding:10px 16px;border-radius:8px}.skip-link:focus{left:12px;top:12px;width:auto;height:auto;overflow:visible;outline:3px solid #f8fafc;outline-offset:2px}code{overflow-wrap:anywhere}</style>
 </head>
-<body>
+<body class="bg-glow">
 <a class="skip-link" href="#main-content">Skip to content</a>
-  <div id="main-content" class="wrap">
-    <p><a href="index.html">← Back to TableLifter Studio</a></p>
-    <h1>Privacy Policy for TableLifter Studio</h1>
-    <p class="meta">Effective Date: December 15, 2026 · Published by TableLifter Studio (tablelifter.in)</p>
-
-    <div class="box">
-      <strong>Summary:</strong> TableLifter Studio processes all webpages, PDFs, OCR images, chemical drawings, formulas, pivots, charts, and exports locally inside your browser. Your documents and extracted tables are never uploaded to or stored on any server operated by us.
-    </div>
-
-    <h2>1. Local-First Document, Spreadsheet &amp; Studio Processing</h2>
-    <p>When you use TableLifter Studio to extract tables from webpages, multi-page PDFs, or scanned images (via bundled local <code>PDF.js</code> and <code>Tesseract.js</code> OCR), calculate formulas, build Pivot Tables or charts, or draw diagrams in DFD Studio and Chem Studio, all parsing and rendering happen strictly on your device inside Chrome. Workspaces and extension preferences (language, theme, enabled panels) are stored locally in Chrome's <code>IndexedDB</code> and <code>chrome.storage.local</code> storage. We do not collect analytics, telemetry, extracted table contents, or browsing history.</p>
-
-    <h2>2. User-Initiated Web URL Fetching &amp; Optional PubChem Lookup</h2>
-    <p>TableLifter Studio does not run background tracking scripts on websites. Outbound network requests to third-party domains occur only when explicitly triggered by you:</p>
-    <p>• <strong>Web URL &amp; Auto-Pagination Importer:</strong> Fetches public web pages solely for the URLs you enter into the Web URL importer.<br />
-    • <strong>Optional PubChem Structure Lookup (Chem Studio):</strong> When a chemical name is not found in the built-in offline library, Chem Studio asks for your explicit confirmation before querying the public PubChem REST API (<code>pubchem.ncbi.nlm.nih.gov</code>) for that compound name.</p>
-
-    <h2>3. Optional Google Drive Export &amp; Local Exports</h2>
-    <p>Multi-sheet workbooks (<code>.xlsx</code>, <code>.xls</code>, <code>.ods</code>), CSV, JSON, PDF, and PNG files are generated client-side in your browser. If you choose to click <strong>Export to Google Drive</strong>, TableLifter Studio uses Google OAuth with the narrow <code>https://www.googleapis.com/auth/drive.file</code> scope, which grants access strictly to files created by TableLifter Studio in your own Google Drive.</p>
-
-    <h2>4. Subscription, Billing &amp; License Verification (Polar.sh)</h2>
-    <p>Payments, tax handling, invoices, and subscription management are processed by <strong>Polar.sh</strong> as Merchant of Record. If you activate a TableLifter Studio Pro license key, the extension sends only your license key and our public Polar Organization ID to <code>api.polar.sh</code> to verify license status. No document files, spreadsheet cells, chemical drawings, or browsing data are ever transmitted to Polar.sh.</p>
-
-    <h2>5. Cancellation &amp; Data Control</h2>
-    <p>You can cancel your Monthly ($4.99/mo) or Annual ($29.99/yr) subscription at any time directly through the Polar Customer Portal (linked in your purchase receipt email). Upon cancellation, Pro access remains active until the end of your current paid billing period. You can clear all local extension data at any time via Chrome's extension storage settings or revoke Google Drive access in your Google Account security settings.</p>
-
-    <h2>6. Contact</h2>
-    <p>For support, billing, or privacy inquiries, contact <a href="mailto:tiku8nitrr@gmail.com">tiku8nitrr@gmail.com</a>.</p>
+<header class="site-header">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-dot">TL</span>
+      <span>TableLifter Studio</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../tablelifter/index.html" class="active">TableLifter</a>
+      <a href="../aichatbox/index.html">AI Chat Box</a>
+      <a href="../chemistudio/index.html">ChemiStudio</a>
+      <a href="../hushprompt/index.html">HushPrompt</a>
+      <a href="../privacy.html" data-i18n="nav_privacy">Privacy</a>
+      <select id="tl-lang-select" class="lang-select" aria-label="Language"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt_BR">Português</option><option value="it">Italiano</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh_CN">简体中文</option><option value="ru">Русский</option><option value="ar">العربية</option><option value="tr">Türkçe</option><option value="id">Bahasa Indonesia</option><option value="vi">Tiếng Việt</option></select>
+    </nav>
   </div>
+</header>
+<main id="main-content" class="wrap prose">
+  <p><a href="index.html" data-i18n="p_back_tl">← Back to TableLifter Studio</a></p>
+  <h1 data-i18n="priv_tl_h1">Privacy Policy — TableLifter Studio</h1>
+  <p class="meta" data-i18n="p_tl_meta">Effective Date: December 15, 2026 · Published by TableLifter Studio (tablelifter.in)</p>
+  <div class="card" style="margin:18px 0 28px;" data-i18n-html="p_tl_sum"><strong>Summary:</strong> TableLifter Studio processes all webpages, PDFs, OCR images, chemical drawings, formulas, pivots, charts, and exports locally inside your browser. Your documents and extracted tables are never uploaded to or stored on any server operated by us.</div>
+  <h2 data-i18n="p_tl_h1">1. Local-First Document, Spreadsheet & Studio Processing</h2>
+  <p data-i18n-html="p_tl_p1">When you use TableLifter Studio to extract tables from webpages, multi-page PDFs, or scanned images (via bundled local <code>PDF.js</code> and <code>Tesseract.js</code> OCR), calculate formulas, build Pivot Tables or charts, or draw diagrams in DFD Studio and Chem Studio, all parsing and rendering happen strictly on your device inside Chrome. Workspaces and extension preferences (language, theme, enabled panels) are stored locally in Chrome's <code>IndexedDB</code> and <code>chrome.storage.local</code> storage. We do not collect analytics, telemetry, extracted table contents, or browsing history.</p>
+  <h2 data-i18n="p_tl_h2">2. User-Initiated Web URL Fetching & Optional PubChem Lookup</h2>
+  <p data-i18n="p_tl_p2">TableLifter Studio does not run background tracking scripts on websites. Outbound network requests to third-party domains occur only when explicitly triggered by you:</p>
+  <p data-i18n-html="p_tl_p2b">• <strong>Web URL &amp; Auto-Pagination Importer:</strong> Fetches public web pages solely for the URLs you enter into the Web URL importer.<br />• <strong>Optional PubChem Structure Lookup (Chem Studio):</strong> When a chemical name is not found in the built-in offline library, Chem Studio asks for your explicit confirmation before querying the public PubChem REST API (<code>pubchem.ncbi.nlm.nih.gov</code>) for that compound name.</p>
+  <h2 data-i18n="p_tl_h3">3. Optional Google Drive Export & Local Exports</h2>
+  <p data-i18n-html="p_tl_p3">Multi-sheet workbooks (<code>.xlsx</code>, <code>.xls</code>, <code>.ods</code>), CSV, JSON, PDF, and PNG files are generated client-side in your browser. If you choose to click <strong>Export to Google Drive</strong>, TableLifter Studio uses Google OAuth with the narrow <code>https://www.googleapis.com/auth/drive.file</code> scope, which grants access strictly to files created by TableLifter Studio in your own Google Drive.</p>
+  <h2 data-i18n="p_tl_h4">4. Subscription, Billing & License Verification (Polar.sh)</h2>
+  <p data-i18n-html="p_tl_p4">Payments, tax handling, invoices, and subscription management are processed by <strong>Polar.sh</strong> as Merchant of Record. If you activate a TableLifter Studio Pro license key, the extension sends only your license key and our public Polar Organization ID to <code>api.polar.sh</code> to verify license status. No document files, spreadsheet cells, chemical drawings, or browsing data are ever transmitted to Polar.sh.</p>
+  <h2 data-i18n="p_tl_h5">5. Cancellation & Data Control</h2>
+  <p data-i18n="p_tl_p5">You can cancel your Monthly ($4.99/mo) or Annual ($29.99/yr) subscription at any time directly through the Polar Customer Portal (linked in your purchase receipt email). Upon cancellation, Pro access remains active until the end of your current paid billing period. You can clear all local extension data at any time via Chrome's extension storage settings or revoke Google Drive access in your Google Account security settings.</p>
+  <h2 data-i18n="priv_contact_h">Contact</h2>
+  <p data-i18n-html="p_contact_body">For support, billing, or privacy inquiries, contact <a href="mailto:tiku8nitrr@gmail.com">tiku8nitrr@gmail.com</a>.</p>
+</main>
+<footer>
+  <div class="wrap footer-inner">
+    <div data-i18n="footer_copy">© 2026 TableLifter Studio · Local-first Chrome extensions</div>
+    <div class="footer-links">
+      <a href="../tablelifter/index.html">TableLifter</a>
+      <a href="../aichatbox/index.html">AI Chat Box</a>
+      <a href="../chemistudio/index.html">ChemiStudio</a>
+      <a href="../hushprompt/index.html">HushPrompt</a>
+      <a href="../privacy.html" data-i18n="footer_privacy_hub">Privacy Hub</a>
+      <a href="mailto:tiku8nitrr@gmail.com" data-i18n="footer_support">Support</a>
+    </div>
+  </div>
+</footer>
+<script src="../assets/i18n.js"></script>
 </body>
 </html>
