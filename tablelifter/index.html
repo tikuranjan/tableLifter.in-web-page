@@ -50,16 +50,36 @@
     <h1 data-i18n-html="tl_h1">Lift any table into an <span>offline spreadsheet studio</span>.</h1>
     <p class="lead" data-i18n="tl_lead">Extract tables from live web pages, digital PDFs, and scanned images (OCR) into a full grid with formulas, pivot tables, charts, and styled Excel/PDF export.</p>
     <div class="cta-row">
-      <a class="btn btn-primary" href="#pricing" data-i18n="tl_btn_get">Get TableLifter Studio</a>
+      <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/tablelifter-studio/ggpfmkopajaknkcdodnkclgjjhhoeill?authuser=0&hl=en-GB" target="_blank" rel="noopener" data-i18n="btn_add_chrome_free">Add to Chrome — Free</a>
+      <a class="btn btn-secondary" href="#demo" data-i18n="btn_watch_demo">Watch Demo</a>
+      <a class="btn btn-secondary" href="#pricing" data-i18n="btn_pricing">Pricing</a>
       <a class="btn btn-secondary" href="privacy.html" data-i18n="btn_privacy_policy">Privacy Policy</a>
     </div>
     <div class="pill-strip">
       <span class="pill" data-i18n="tl_pill_web">Web Table Picker</span>
       <span class="pill" data-i18n="tl_pill_ocr">PDF &amp; Tesseract OCR</span>
       <span class="pill" data-i18n="tl_pill_pivot">Pivot Tables &amp; Slicers</span>
+      <span class="pill">LLM Agent (BYOK / Ollama)</span>
       <span class="pill" data-i18n="tl_pill_chart">Chart Studio</span>
       <span class="pill" data-i18n="tl_pill_export">Styled XLSX / PDF</span>
       <span class="pill" data-i18n="tl_pill_local">100% Local</span>
+    </div>
+  </section>
+
+  
+  <section id="demo" aria-labelledby="demo-heading">
+    <div class="sec-head">
+      <h2 id="demo-heading" data-i18n="tl_demo_h">Watch TableLifter Studio &amp; LLM Agent in Action</h2>
+      <p data-i18n="tl_demo_sub">See table extraction, formulas, Ask Sheet commands, and the BYOK / local Ollama LLM Agent in action.</p>
+    </div>
+    <div class="video-wrap">
+      <div class="video-frame" data-yt-id="ly34QKj89Gs" data-yt-title="TableLifter Studio — Offline Spreadsheet &amp; LLM Agent Demo">
+        <a class="video-facade" href="https://www.youtube.com/watch?v=ly34QKj89Gs" target="_blank" rel="noopener" aria-label="Play video: TableLifter Studio Demo">
+          <img src="https://i.ytimg.com/vi/ly34QKj89Gs/hqdefault.jpg" alt="TableLifter Studio Demo" loading="lazy" />
+          <span class="video-play-btn" aria-hidden="true"></span>
+        </a>
+      </div>
+      <p class="video-caption"><a href="https://www.youtube.com/watch?v=ly34QKj89Gs" target="_blank" rel="noopener" data-i18n="btn_watch_yt">Watch on YouTube</a></p>
     </div>
   </section>
 
@@ -73,6 +93,7 @@
       <div class="card"><h3 data-i18n="tl_f2_t">Full Formula Engine</h3><p data-i18n="tl_f2_d">Evaluate Excel-compatible formulas, custom number formats, conditional formatting, and data validation locally.</p></div>
       <div class="card"><h3 data-i18n="tl_f3_t">Pivot Builder &amp; Charts</h3><p data-i18n="tl_f3_d">Summarize large datasets with drag-and-drop pivots, interactive slicers, and Chart.js dashboards.</p></div>
       <div class="card"><h3 data-i18n="tl_f4_t">Rich Export Options</h3><p data-i18n="tl_f4_d">Export styled .xlsx workbooks, encrypted/Unicode PDFs, CSV, or save directly to your Google Drive.</p></div>
+      <div class="card"><h3>LLM Agent (BYOK &amp; Local Ollama)</h3><p>Plan columns, write formulas, and load structures with an opt-in LLM Agent supporting Gemini, OpenAI, Claude, or local Ollama.</p></div>
       <div class="card"><h3 data-i18n="tl_f5_t">Financial &amp; Analyst Tools</h3><p data-i18n="tl_f5_d">Built-in US 10-Q adapter, financial modeling helpers, DFD diagrams, and command palette shortcuts.</p></div>
       <div class="card"><h3 data-i18n="tl_f6_t">Offline-First Privacy</h3><p data-i18n="tl_f6_d">All parsing, OCR, and calculations run locally in Chrome with zero data uploaded to external servers.</p></div>
     </div>
@@ -139,7 +160,7 @@
             <li data-i18n="tl_free_4">100% local processing</li>
           </ul>
         </div>
-        <a class="btn btn-secondary" href="../index.html#tools" data-i18n="btn_included">Included in Extension</a>
+        <a class="btn btn-secondary" href="https://chromewebstore.google.com/detail/tablelifter-studio/ggpfmkopajaknkcdodnkclgjjhhoeill?authuser=0&hl=en-GB" target="_blank" rel="noopener" data-i18n="btn_install_cws">Install from Chrome Web Store</a>
       </div>
       <div class="price-card">
         <div>
@@ -195,5 +216,94 @@
   </div>
 </footer>
 <script src="../assets/i18n.js"></script>
+
+<section class="wrap" id="tl-llm-copilot" aria-label="Optional LLM Copilot" style="margin:24px auto">
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <div>
+        <h2 style="margin:0 0 4px">LLM Copilot (Optional · BYOK / Local)</h2>
+        <p style="margin:0;opacity:.8">Off by default. Sends only headers + up to 5 redacted sample rows when you run a prompt.</p>
+      </div>
+      <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+        <input type="checkbox" id="tl-llm-enabled" />
+        <span>Enable Copilot</span>
+      </label>
+    </div>
+    <div id="tl-llm-panel" style="display:none;margin-top:14px;gap:10px;flex-direction:column">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px">
+        <select id="tl-llm-provider" aria-label="LLM Provider">
+          <option value="gemini">Google Gemini</option>
+          <option value="openai">OpenAI</option>
+          <option value="custom">Custom / Proxy / Ollama</option>
+        </select>
+        <input id="tl-llm-model" type="text" placeholder="Model (e.g. gemini-2.5-flash)" />
+        <input id="tl-llm-endpoint" type="url" placeholder="Endpoint URL (optional)" />
+        <input id="tl-llm-key" type="password" placeholder="API Key (stored locally)" />
+      </div>
+      <textarea id="tl-llm-prompt" rows="2" placeholder="Ask to clean headers, suggest formulas, or check anomalies..."></textarea>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button type="button" id="tl-llm-run" class="btn">Run Copilot</button>
+        <button type="button" id="tl-llm-save" class="btn ghost">Save Settings</button>
+      </div>
+      <pre id="tl-llm-output" style="white-space:pre-wrap;margin:0;padding:10px;border-radius:8px;background:rgba(15,23,42,.5);font-size:12px">Disabled.</pre>
+    </div>
+  </div>
+</section>
+<script src="../assets/llm-agent.js"></script>
+<script>
+(function () {
+  const api = window.TableLifterLLM;
+  if (!api) return;
+  const cfg = api.loadConfig();
+  const enabledEl = document.getElementById("tl-llm-enabled");
+  const panelEl = document.getElementById("tl-llm-panel");
+  const provEl = document.getElementById("tl-llm-provider");
+  const modelEl = document.getElementById("tl-llm-model");
+  const epEl = document.getElementById("tl-llm-endpoint");
+  const keyEl = document.getElementById("tl-llm-key");
+  const promptEl = document.getElementById("tl-llm-prompt");
+  const outEl = document.getElementById("tl-llm-output");
+
+  enabledEl.checked = !!cfg.enabled;
+  panelEl.style.display = cfg.enabled ? "flex" : "none";
+  provEl.value = cfg.provider || "gemini";
+  modelEl.value = cfg.model || api.DEFAULT_MODELS[provEl.value];
+  epEl.value = cfg.endpoint || "";
+  keyEl.value = cfg.apiKey || "";
+
+  function syncSave() {
+    const next = {
+      enabled: enabledEl.checked,
+      provider: provEl.value,
+      model: modelEl.value.trim(),
+      endpoint: epEl.value.trim(),
+      apiKey: keyEl.value.trim(),
+      redaction: true
+    };
+    api.saveConfig(next);
+    panelEl.style.display = next.enabled ? "flex" : "none";
+    return next;
+  }
+
+  enabledEl.addEventListener("change", syncSave);
+  document.getElementById("tl-llm-save").addEventListener("click", () => {
+    syncSave();
+    outEl.textContent = "Settings saved locally.";
+  });
+
+  document.getElementById("tl-llm-run").addEventListener("click", async () => {
+    const next = syncSave();
+    outEl.textContent = "Thinking...";
+    try {
+      const ctx = window.TableLifterContext || { headers: ["ColumnA", "ColumnB"], rows: [] };
+      const res = await api.askLLM({ prompt: promptEl.value, tableContext: ctx, cfg: next });
+      outEl.textContent = JSON.stringify(res, null, 2);
+    } catch (err) {
+      outEl.textContent = "Error: " + err.message;
+    }
+  });
+})();
+</script>
+
 </body>
 </html>
