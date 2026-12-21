@@ -72,7 +72,7 @@
 
   async function askLLM({ prompt, tableContext, cfg }) {
     if (!cfg.enabled) {
-      throw new Error("LLM Copilot is disabled. Enable it in Settings first.");
+      throw new Error(window.tlT ? window.tlT("tl_llm_err_disabled") : "LLM Copilot is disabled. Enable it in Settings first.");
     }
     const digest = buildDigest(tableContext);
     const systemPrompt = [
@@ -84,7 +84,7 @@
     ].join("\n");
 
     if (cfg.provider === "gemini") {
-      if (!cfg.apiKey) throw new Error("Gemini API key is required.");
+      if (!cfg.apiKey) throw new Error(window.tlT ? window.tlT("tl_llm_err_key") : "Gemini API key is required.");
       const model = cfg.model || DEFAULT_MODELS.gemini;
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(cfg.apiKey)}`;
       const res = await fetch(url, {
