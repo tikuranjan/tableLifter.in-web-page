@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title data-i18n="cs_ai_page_title">AI Chemistry Agent (Anthropic) Help — ChemiStudio</title>
+  <meta name="description" content="Step-by-step guide to setting up and using the ChemiStudio Pro AI Chemistry Agent with your own Anthropic API key." />
+  <link rel="canonical" href="https://tablelifter.in/chemistudio/ai-agent-help.html" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <style>
+    :root {
+      --accent: #a78bfa;
+      --accent-bg: rgba(167, 139, 250, 0.18);
+      --accent-border: #a78bfa55;
+      --glow-1: rgba(167, 139, 250, 0.18);
+    }
+    .ai-toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-top: 18px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--accent-border);
+    }
+    .ai-toc a {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+    }
+    .ai-toc a:hover { text-decoration: underline; }
+    .ai-table-wrap { overflow-x: auto; margin-top: 14px; }
+    .ai-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+    .ai-table th, .ai-table td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      vertical-align: top;
+    }
+    .ai-table th { color: var(--accent); font-weight: 700; }
+    .ai-callout {
+      padding: 16px 20px;
+      border-radius: 12px;
+      background: var(--accent-bg);
+      border: 1px solid var(--accent-border);
+      margin-top: 20px;
+    }
+    .ai-faq details {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 12px;
+    }
+    .ai-faq summary {
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+    }
+    .ai-faq summary::-webkit-details-marker { display: none; }
+    .ai-faq details p { margin-top: 10px; opacity: 0.88; }
+    code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body class="bg-glow">
+<a class="skip-link" href="#main-content" data-i18n="skip_to_content">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-dot">TL</span>
+      <span>TableLifter Studio</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../tablelifter/index.html">TableLifter</a>
+      <a href="../aichatbox/index.html">AI Chat Box</a>
+      <a href="../chemistudio/index.html" class="active">ChemiStudio</a>
+      <a href="../hushprompt/index.html">HushPrompt</a>
+      <a href="../privacy.html" data-i18n="nav_privacy">Privacy</a>
+      <select id="tl-lang-select" class="lang-select" aria-label="Language"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt_BR">Português</option><option value="it">Italiano</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh_CN">简体中文</option><option value="ru">Русский</option><option value="ar">العربية</option><option value="tr">Türkçe</option><option value="id">Bahasa Indonesia</option><option value="vi">Tiếng Việt</option></select>
+    </nav>
+  </div>
+</header>
+
+<main id="main-content" class="wrap">
+  <section class="hero" style="border-top:none;">
+    <span class="eyebrow" data-i18n="cs_ai_eyebrow">ChemiStudio Pro · Bring Your Own Key</span>
+    <h1 data-i18n="cs_ai_h1">AI Chemistry Agent (Anthropic) — Help Guide</h1>
+    <p class="lead" data-i18n="cs_ai_lead">Ask Claude chemistry questions directly inside ChemiStudio with your molecule's RDKit-verified SMILES and descriptors attached automatically—and draw suggested structures back onto your 2D canvas in one click.</p>
+    <div class="hero-actions">
+      <a class="btn btn-secondary" href="index.html" data-i18n="cs_ai_back_cs">← Back to ChemiStudio</a>
+      <a class="btn btn-secondary" href="privacy.html" data-i18n="btn_read_privacy">Read Full Privacy Policy</a>
+    </div>
+    <nav class="ai-toc" aria-label="On this page">
+      <a href="#setup" data-i18n="cs_ai_toc_setup">1. 3-Step Setup</a>
+      <a href="#models" data-i18n="cs_ai_toc_models">2. Choosing a Model</a>
+      <a href="#examples" data-i18n="cs_ai_toc_examples">3. Example Prompts</a>
+      <a href="#draw" data-i18n="cs_ai_toc_draw">4. Drawing Structures</a>
+      <a href="#privacy" data-i18n="cs_ai_toc_privacy">5. Privacy &amp; Safety</a>
+      <a href="#faq" data-i18n="cs_ai_toc_faq">6. Troubleshooting</a>
+    </nav>
+    <div class="ai-callout">
+      <strong data-i18n="cs_ai_free_h">Want to use AI without an API key?</strong>
+      <p style="margin-top:6px;" data-i18n="cs_ai_free_p">Right above the AI Agent inside Ask AI, ChemiStudio includes a free Zero-Cost AI Dossier Bridge. Pick a preset, click Copy Prompt (or click ChatGPT / Claude / Gemini), and paste it into your browser chat—no API key or Pro license required.</p>
+    </div>
+  </section>
+
+  <section id="setup">
+    <div class="sec-head">
+      <h2 data-i18n="cs_ai_setup_h">1. Quick 3-Step Setup</h2>
+      <p data-i18n="cs_ai_setup_sub">Connect your own Anthropic API key in under a minute.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="card">
+        <span class="step-num">1</span>
+        <h3 data-i18n="cs_ai_s1_h">Create an Anthropic API Key</h3>
+        <p data-i18n-html="cs_ai_s1_p">Sign in at <a href="https://console.anthropic.com" target="_blank" rel="noopener noreferrer">console.anthropic.com</a>, add a small prepaid balance under <strong>Billing</strong>, and generate a key under <strong>API Keys</strong> (starts with <code>sk-ant-</code>).</p>
+      </div>
+      <div class="card">
+        <span class="step-num">2</span>
+        <h3 data-i18n="cs_ai_s2_h">Open the AI Agent Panel</h3>
+        <p data-i18n="cs_ai_s2_p">In the ChemiStudio editor, look at the top ribbon under RDKit &amp; Tools, click Ask AI, and scroll to the AI Agent PRO section at the bottom of the dropdown.</p>
+      </div>
+      <div class="card">
+        <span class="step-num">3</span>
+        <h3 data-i18n="cs_ai_s3_h">Save Your Key &amp; Ask</h3>
+        <p data-i18n="cs_ai_s3_p">Paste your key into Anthropic API key and click Save key. Draw or load a molecule on the canvas, type your question, and press Enter or click Ask.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="models">
+    <div class="sec-head">
+      <h2 data-i18n="cs_ai_models_h">2. Which Claude Model Should I Choose?</h2>
+      <p data-i18n="cs_ai_models_sub">Switch models anytime using the dropdown inside the AI Agent panel.</p>
+    </div>
+    <div class="card ai-table-wrap">
+      <table class="ai-table">
+        <thead>
+          <tr>
+            <th data-i18n="cs_ai_th_model">Model</th>
+            <th data-i18n="cs_ai_th_best">Best For</th>
+            <th data-i18n="cs_ai_th_speed">Speed &amp; Cost</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>claude-sonnet-5-5</code></td>
+            <td data-i18n="cs_ai_m1_best">Everyday medicinal chemistry, ADMET optimization, bioisostere suggestions, and spectroscopy explanations.</td>
+            <td data-i18n="cs_ai_m1_speed">Balanced speed &amp; cost (Default)</td>
+          </tr>
+          <tr>
+            <td><code>claude-haiku-5-5</code></td>
+            <td data-i18n="cs_ai_m2_best">Quick property checks, functional group identification, IUPAC naming help, and fast iterations.</td>
+            <td data-i18n="cs_ai_m2_speed">Fastest &amp; lowest cost</td>
+          </tr>
+          <tr>
+            <td><code>claude-opus-5-5</code></td>
+            <td data-i18n="cs_ai_m3_best">Complex scaffold hopping, multi-step mechanism analysis, and deep SAR reasoning.</td>
+            <td data-i18n="cs_ai_m3_speed">Deepest reasoning (higher cost)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="examples">
+    <div class="sec-head">
+      <h2 data-i18n="cs_ai_ex_h">3. Example Questions to Try</h2>
+      <p data-i18n="cs_ai_ex_sub">ChemiStudio automatically attaches your molecule's SMILES, MW, cLogP, TPSA, HBD/HBA, and structural alerts.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3 data-i18n="cs_ai_ex1_h">Med-Chem Optimization</h3>
+        <p data-i18n="cs_ai_ex1_p">"How can I lower cLogP below 3 while keeping the core pharmacophore intact? Suggest one analog in a smiles block."</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="cs_ai_ex2_h">Bioisostere Replacement</h3>
+        <p data-i18n="cs_ai_ex2_p">"Suggest a metabolically stable bioisostere for the ester group in this molecule and provide its SMILES."</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="cs_ai_ex3_h">Reactivity &amp; Mechanism</h3>
+        <p data-i18n="cs_ai_ex3_p">"Which ring position is most susceptible to electrophilic aromatic substitution, and why?"</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="cs_ai_ex4_h">NMR &amp; Spectroscopy</h3>
+        <p data-i18n="cs_ai_ex4_p">"Explain the expected ¹H NMR splitting pattern for the aromatic protons in this structure."</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="draw">
+    <div class="sec-head">
+      <h2 data-i18n="cs_ai_draw_h">4. Drawing Suggested Structures Safely</h2>
+      <p data-i18n="cs_ai_draw_sub">When Claude replies with a fenced SMILES block, a Draw suggested structure button appears automatically.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <h3 data-i18n="cs_ai_d1_h">Offline RDKit Validation</h3>
+        <p data-i18n="cs_ai_d1_p">ChemiStudio validates the suggested SMILES locally using bundled RDKit WASM before touching your canvas. Invalid SMILES are safely blocked.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="cs_ai_d2_h">Confirmation Prompt</h3>
+        <p data-i18n="cs_ai_d2_p">You are always asked to confirm before replacing your current drawing on the 2D editor.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="cs_ai_d3_h">One-Click Undo</h3>
+        <p data-i18n="cs_ai_d3_p">Press Ctrl+Z (Windows/Linux) or Cmd+Z (macOS) anytime to immediately restore your previous structure.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <div class="sec-head">
+      <h2 data-i18n="cs_ai_priv_h">5. Privacy, Security &amp; Safety</h2>
+      <p data-i18n="cs_ai_priv_sub">Designed for local-first confidentiality and safe chemistry assistance.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <h3 data-i18n="cs_ai_p1_h">Your Key Stays Local</h3>
+        <p data-i18n="cs_ai_p1_p">Your Anthropic API key is stored only in your browser's local extension storage on this device. Click Forget anytime to delete it immediately.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="cs_ai_p2_h">Minimal Data Sent</h3>
+        <p data-i18n="cs_ai_p2_p">Only your question, the current canvas SMILES, and its calculated descriptors are sent over HTTPS to Anthropic. Your library table and preferences are never sent.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="cs_ai_p3_h">Built-In Chemistry Safety</h3>
+        <p data-i18n="cs_ai_p3_p">The AI Agent declines synthesis routes, reagents, quantities, or procedures for hazardous, toxic, explosive, or controlled substances.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="ai-faq">
+    <div class="sec-head">
+      <h2 data-i18n="cs_ai_faq_h">6. Troubleshooting</h2>
+      <p data-i18n="cs_ai_faq_sub">Quick fixes for common API key and model messages.</p>
+    </div>
+    <details>
+      <summary data-i18n="cs_ai_q1">I see "The API key was rejected (401)"</summary>
+      <p data-i18n="cs_ai_a1">Double-check that you copied the full key from console.anthropic.com without extra spaces, that the key has not been revoked, and that your Anthropic API account has an active billing balance.</p>
+    </details>
+    <details>
+      <summary data-i18n="cs_ai_q2">I see an error like 404 or 429</summary>
+      <p data-i18n="cs_ai_a2">A 404 means the selected model ID is not enabled on your Anthropic account—switch to another model in the dropdown. A 429 means you hit Anthropic's rate limit or ran out of prepaid API credits.</p>
+    </details>
+    <details>
+      <summary data-i18n="cs_ai_q3">Why didn't the "Draw suggested structure" button appear?</summary>
+      <p data-i18n="cs_ai_a3">The button appears only when the reply includes a fenced smiles code block. Add "Return the suggested structure in a smiles code block" to your question to trigger it reliably.</p>
+    </details>
+    <details>
+      <summary data-i18n="cs_ai_q4">The AI Agent asks me to upgrade to Pro</summary>
+      <p data-i18n="cs_ai_a4">The built-in Anthropic AI Agent is part of ChemiStudio Pro ($5 USD one-time lifetime license). You can still use the Copy Prompt buttons right above it for free with ChatGPT, Claude, or Gemini in your browser.</p>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div data-i18n="footer_copy">© 2026 TableLifter Studio · Local-first Chrome extensions</div>
+    <div class="footer-links">
+      <a href="../tablelifter/index.html">TableLifter</a>
+      <a href="../aichatbox/index.html">AI Chat Box</a>
+      <a href="../chemistudio/index.html">ChemiStudio</a>
+      <a href="../hushprompt/index.html">HushPrompt</a>
+      <a href="../privacy.html" data-i18n="footer_privacy_hub">Privacy Hub</a>
+      <a href="mailto:tiku8nitrr@gmail.com" data-i18n="footer_support">Support</a>
+    </div>
+  </div>
+</footer>
+<script src="../assets/i18n.js"></script>
+</body>
+</html>
