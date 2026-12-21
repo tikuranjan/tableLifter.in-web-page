@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title data-i18n="title_ci">ChartIntel AI — TableLifter Studio</title>
+  <meta name="description" data-i18n-content="ci_desc" content="Local stock chart studio: snip screenshots, detect P0–P2 &amp; SMC patterns, plot indicators &amp; Volume Profile, replay bars, backtest CSVs, and calculate R:R." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ChartIntel AI — Local Chart Intelligence Studio" />
+  <meta property="og:description" content="Local stock chart studio: snip screenshots, detect P0–P2 &amp; SMC patterns, plot indicators &amp; Volume Profile, replay bars, backtest CSVs, and calculate R:R." />
+  <meta property="og:url" content="https://tablelifter.in/chartintel/" />
+  <meta property="og:image" content="https://tablelifter.in/assets/icons/chartintel.png" />
+  <link rel="icon" type="image/png" href="../assets/icons/chartintel.png" />
+  <link rel="canonical" href="https://tablelifter.in/chartintel/" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <style>
+    :root {
+      --accent: #f59e0b;
+      --accent-bg: rgba(245, 158, 11, 0.18);
+      --accent-border: #f59e0b55;
+      --glow-1: rgba(245, 158, 11, 0.18);
+    }
+    .shot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+    }
+    .shot-card {
+      background: var(--card, rgba(15, 23, 42, 0.65));
+      border: 1px solid var(--border, rgba(148, 163, 184, 0.18));
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .shot-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-bottom: 1px solid var(--border, rgba(148, 163, 184, 0.14));
+    }
+    .shot-card figcaption {
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      color: var(--muted, #cbd5e1);
+    }
+  </style>
+</head>
+<body class="bg-glow">
+<a class="skip-link" href="#main-content" data-i18n="skip_to_content">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-dot">TL</span>
+      <span>TableLifter Studio</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../tablelifter/index.html">TableLifter</a>
+      <a href="../aichatbox/index.html">AI Chat Box</a>
+      <a href="../chemistudio/index.html">ChemiStudio</a>
+      <a href="../hushprompt/index.html">HushPrompt</a>
+      <a href="../chartintel/index.html" class="active">ChartIntel AI</a>
+      <a href="../privacy.html" data-i18n="nav_privacy">Privacy</a>
+      <select id="tl-lang-select" class="lang-select" aria-label="Language"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt_BR">Português</option><option value="it">Italiano</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh_CN">简体中文</option><option value="ru">Русский</option><option value="ar">العربية</option><option value="tr">Türkçe</option><option value="id">Bahasa Indonesia</option><option value="vi">Tiếng Việt</option></select>
+    </nav>
+  </div>
+</header>
+
+<main id="main-content" class="wrap">
+  <section class="hero" style="border-top:none;">
+    <div style="margin-bottom:18px;">
+      <img src="../assets/icons/chartintel.png" alt="ChartIntel AI icon" style="width:72px;height:72px;border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,0.45);" />
+    </div>
+    <span class="eyebrow" data-i18n="ci_eyebrow">Local Chart Intelligence Studio · v2.5.15</span>
+    <h1 data-i18n-html="ci_h1">Analyze stock charts &amp; patterns <span>100% locally in Chrome</span>.</h1>
+    <p class="lead" data-i18n="ci_lead">Snip chart screenshots, fetch OHLCV or drop CSVs, detect classical P0–P2 &amp; SMC patterns, plot Volume Profile &amp; indicators, replay bar-by-bar, backtest with zero lookahead, and calculate R:R.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#features" data-i18n="ci_btn_features">Explore Features</a>
+      <a class="btn btn-secondary" href="#pricing" data-i18n="btn_pricing">Pricing</a>
+      <a class="btn btn-secondary" href="privacy.html" data-i18n="btn_privacy_policy">Privacy Policy</a>
+    </div>
+    <div class="pill-strip">
+      <span class="pill" data-i18n="ci_pill_patterns">P0–P2 &amp; SMC Patterns</span>
+      <span class="pill" data-i18n="ci_pill_backtest">Zero-Lookahead Backtest</span>
+      <span class="pill" data-i18n="ci_pill_vp">Volume Profile &amp; MTF</span>
+      <span class="pill" data-i18n="ci_pill_agents">Copilot &amp; Scout Agents</span>
+      <span class="pill" data-i18n="ci_pill_free">Free Launch</span>
+      <span class="pill" data-i18n="ci_pill_local">100% Local</span>
+    </div>
+  </section>
+
+  <section id="screenshots" aria-labelledby="shots-heading">
+    <div class="sec-head">
+      <h2 id="shots-heading" data-i18n="ci_shots_h">Inside ChartIntel AI Studio</h2>
+      <p data-i18n="ci_shots_sub">Deterministic pattern detection, Volume Profile &amp; indicators, and zero-lookahead backtesting with Monte Carlo metrics.</p>
+    </div>
+    <div class="shot-grid">
+      <figure class="shot-card">
+        <img src="../assets/screenshots/chartintel/01-pattern-studio.png" alt="ChartIntel AI Pattern Studio" loading="lazy" />
+        <figcaption data-i18n="ci_shot_1">Pattern Studio — Classical P0–P2 &amp; SMC Detection</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <img src="../assets/screenshots/chartintel/02-volume-profile-indicators.png" alt="ChartIntel AI Volume Profile and Indicators" loading="lazy" />
+        <figcaption data-i18n="ci_shot_2">Volume Profile, EMAs, RSI, MACD &amp; Custom Drawings</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <img src="../assets/screenshots/chartintel/03-backtest-montecarlo.png" alt="ChartIntel AI Backtester and Monte Carlo Equity" loading="lazy" />
+        <figcaption data-i18n="ci_shot_3">Zero-Lookahead Backtester &amp; Monte Carlo Equity</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="sec-head">
+      <h2 data-i18n="sec_features">Key Capabilities</h2>
+      <p data-i18n="sec_features_sub">Engineered to run locally inside Chrome with zero cloud dependencies.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card"><h3 data-i18n="ci_f1_t">P0–P2, Candle &amp; SMC Detection</h3><p data-i18n="ci_f1_d">Detect Head &amp; Shoulders, Double Top/Bottom, Triangles, Wedges, Flags, Cup &amp; Handle, candlestick patterns, and SMC (BOS, CHOCH, FVGs, Order Blocks).</p></div>
+      <div class="card"><h3 data-i18n="ci_f2_t">4 Ways to Load Charts</h3><p data-i18n="ci_f2_d">Fetch exact OHLCV (Yahoo Finance / Twelve Data), upload CSV files, snip any chart tab (TradingView, Kite, Google Finance), or paste a screenshot.</p></div>
+      <div class="card"><h3 data-i18n="ci_f3_t">Indicators, Volume Profile &amp; Replay</h3><p data-i18n="ci_f3_d">Overlay EMA 20/50/200, Bollinger Bands, VWAP, AVWAP, RSI, MACD, ATR, Volume Profile, manual drawings, and bar-by-bar Replay Mode.</p></div>
+      <div class="card"><h3 data-i18n="ci_f4_t">Zero-Lookahead Backtester &amp; MTF</h3><p data-i18n="ci_f4_d">Run historical simulations reporting win rate, profit factor, average R, and equity curves, plus 3x and 5x Multi-Timeframe confluence checks.</p></div>
+      <div class="card"><h3 data-i18n="ci_f5_t">Copilot &amp; Watchlist Scout Agents</h3><p data-i18n="ci_f5_d">100% local tool-calling Chart Copilot (with optional BYOK Gemini/OpenAI) and background Watchlist Scout alerts with desktop notifications.</p></div>
+      <div class="card"><h3 data-i18n="ci_f6_t">R:R Calculator, Journal &amp; Exports</h3><p data-i18n="ci_f6_d">Compute exact position sizes, track trades in a local journal, stream optional Finnhub live trades, and export PDF, PNG, JSON, or TableLifter rows.</p></div>
+    </div>
+  </section>
+
+  <section id="how-to-use">
+    <div class="sec-head">
+      <h2 data-i18n="sec_howto">How to Use</h2>
+      <p data-i18n="ci_how_sub">Go from raw chart screenshot, CSV, or ticker symbol to a complete technical report in four steps.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <span class="step-num">1</span>
+        <h3 data-i18n="ci_s1_t">Load or Snip a Chart</h3>
+        <p data-i18n="ci_s1_d">Fetch exact OHLCV by ticker, drop an OHLCV CSV, snip a region on TradingView/Kite/Google Finance, or paste a clipboard screenshot.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">2</span>
+        <h3 data-i18n="ci_s2_t">Inspect Patterns &amp; Indicators</h3>
+        <p data-i18n="ci_s2_d">Click detected P0–P2, Candle, or SMC cards to draw geometry on the canvas, and toggle EMAs, Volume Profile, RSI, MACD, or Replay Mode.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">3</span>
+        <h3 data-i18n="ci_s3_t">Verify R:R, Backtest &amp; MTF</h3>
+        <p data-i18n="ci_s3_d">Auto-fill Entry, Stop, and Target in the R:R calculator, check 3x/5x higher-timeframe confluence, and run the zero-lookahead backtester.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">4</span>
+        <h3 data-i18n="ci_s4_t">Monitor &amp; Export</h3>
+        <p data-i18n="ci_s4_d">Save setups to your local Trade Journal, let Watchlist Scout alert you to confirmed breakouts, or export PDF, PNG, JSON, or TableLifter rows.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="limitations">
+    <div class="sec-head">
+      <h2 data-i18n="sec_limits">Limitations &amp; Scope</h2>
+      <p data-i18n="ci_limits_sub">Important accuracy, data-source, and research boundaries to keep in mind.</p>
+    </div>
+    <div class="limits-box">
+      <ul class="limits-list">
+        <li data-i18n-html="ci_lim_1"><strong>Uncalibrated Screenshots (0–100 Scale):</strong> Pasted or snipped images without Y-axis calibration are capped at &le;35% confidence and never promoted to <code>CONFIRMED</code>. Fetch OHLCV or upload CSV for exact prices.</li>
+        <li data-i18n-html="ci_lim_2"><strong>Optional Network Features:</strong> Core detection, indicators, replay, and backtesting are 100% offline. Fetching OHLCV (Yahoo/Twelve Data), Finnhub live trades, or BYOK AI requires an internet connection.</li>
+        <li data-i18n-html="ci_lim_3"><strong>Finnhub Live Feed Scope:</strong> Optional live trade streaming supports US tickers via <code>wss://ws.finnhub.io</code> and depends on your Finnhub plan limits; your key stays in session memory only.</li>
+        <li data-i18n-html="ci_lim_4"><strong>Research Only — Not Financial Advice:</strong> ChartIntel AI is a probabilistic technical analysis tool. Pattern detections, backtests, and AI summaries can be wrong and are never investment advice.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="sec-head">
+      <h2 data-i18n="sec_pricing">Simple, Transparent Pricing</h2>
+      <p data-i18n="sec_pricing_sub">Start free immediately. Upgrade anytime via Polar with instant license key delivery.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card featured">
+        <div>
+          <div class="price-tier" data-i18n="ci_free_tier">Free Launch · All Features Unlocked</div>
+          <div class="price-amt" data-i18n-html="tl_free_amt">$0 <span>forever</span></div>
+          <ul class="price-list">
+            <li data-i18n="ci_free_1">All P0–P2, Candle &amp; SMC pattern detectors</li>
+            <li data-i18n="ci_free_2">Replay Mode, Zero-Lookahead Backtester &amp; MTF Matrix</li>
+            <li data-i18n="ci_free_3">Volume Profile, Indicators, Watchlist Scout &amp; Journal</li>
+            <li data-i18n="ci_free_4">Local Chart Copilot, optional BYOK AI &amp; PDF/PNG/JSON export</li>
+          </ul>
+        </div>
+        <span class="btn btn-primary" style="cursor:default;opacity:0.95;" data-i18n="ci_btn_cws_soon">Coming Soon on Chrome Web Store</span>
+      </div>
+      <div class="price-card">
+        <div>
+          <div class="price-tier" data-i18n="ci_pro_tier">Future Pro · Polar Licensing</div>
+          <div class="price-amt" data-i18n-html="ci_pro_amt">Free <span>during launch</span></div>
+          <ul class="price-list">
+            <li data-i18n="ci_pro_1">Every Pro feature is unlocked for free during launch</li>
+            <li data-i18n="ci_pro_2">Optional Polar.sh license activation built in</li>
+            <li data-i18n="ci_pro_3">14 built-in UI languages (RTL ready)</li>
+            <li data-i18n="ci_pro_4">Zero accounts, zero telemetry, zero ads</li>
+          </ul>
+        </div>
+        <a class="btn btn-secondary" href="privacy.html" data-i18n="btn_read_privacy">Read Full Privacy Policy</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="card" style="flex-direction:row;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+      <div>
+        <h3 data-i18n="sec_privacy_arch">Privacy-First Architecture</h3>
+        <p style="margin-top:4px;" data-i18n="ci_privacy_body">All pattern detection, indicators, and backtesting run locally in your browser. Optional API keys stay in session storage and only contact the provider you choose.</p>
+      </div>
+      <a class="btn btn-secondary" href="privacy.html" data-i18n="btn_read_privacy">Read Full Privacy Policy</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div data-i18n="footer_copy">© 2026 TableLifter Studio · Local-first Chrome extensions</div>
+    <div class="footer-links">
+      <a href="../tablelifter/index.html">TableLifter</a>
+      <a href="../aichatbox/index.html">AI Chat Box</a>
+      <a href="../chemistudio/index.html">ChemiStudio</a>
+      <a href="../hushprompt/index.html">HushPrompt</a>
+      <a href="../chartintel/index.html">ChartIntel AI</a>
+      <a href="../privacy.html" data-i18n="footer_privacy_hub">Privacy Hub</a>
+      <a href="mailto:tiku8nitrr@gmail.com" data-i18n="footer_support">Support</a>
+    </div>
+  </div>
+</footer>
+<script src="../assets/i18n.js"></script>
+</body>
+</html>

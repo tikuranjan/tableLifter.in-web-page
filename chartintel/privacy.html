@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title data-i18n="title_ci_priv">Privacy Policy — ChartIntel AI</title>
+  <meta name="description" content="Privacy Policy for ChartIntel AI Chrome extension. Local stock chart pattern detection, indicators, and backtesting with zero tracking or accounts." />
+  <link rel="canonical" href="https://tablelifter.in/chartintel/privacy.html" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <style>
+    :root { --accent: #f59e0b; }
+  </style>
+</head>
+<body class="bg-glow">
+<a class="skip-link" href="#main-content" data-i18n="skip_to_content">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-dot">TL</span>
+      <span>TableLifter Studio</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../tablelifter/index.html">TableLifter</a>
+      <a href="../aichatbox/index.html">AI Chat Box</a>
+      <a href="../chemistudio/index.html">ChemiStudio</a>
+      <a href="../hushprompt/index.html">HushPrompt</a>
+      <a href="../chartintel/index.html" class="active">ChartIntel AI</a>
+      <a href="../privacy.html" data-i18n="nav_privacy">Privacy</a>
+      <select id="tl-lang-select" class="lang-select" aria-label="Language"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt_BR">Português</option><option value="it">Italiano</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh_CN">简体中文</option><option value="ru">Русский</option><option value="ar">العربية</option><option value="tr">Türkçe</option><option value="id">Bahasa Indonesia</option><option value="vi">Tiếng Việt</option></select>
+    </nav>
+  </div>
+</header>
+<main id="main-content" class="wrap prose">
+  <p><a href="index.html" data-i18n="p_back_ci">← Back to ChartIntel AI</a></p>
+  <h1 data-i18n="priv_ci_h1">Privacy Policy — ChartIntel AI</h1>
+  <p class="meta" data-i18n="p_ci_meta">Effective Date: December 21, 2026 · Published by TableLifter Studio (tablelifter.in)</p>
+  <p data-i18n-html="p_ci_sum"><strong>Summary:</strong> ChartIntel AI runs its technical analysis engine, pattern detection, indicators, replay, and backtesting 100% locally in your browser. It has no user accounts, no analytics, no advertising, and no tracking.</p>
+
+  <h2 data-i18n="p_ci_h1">1. Data Stored Locally on Your Device</h2>
+  <p data-i18n-html="p_ci_p1">Your watchlists, asset thesis notes, trade journal entries, chart settings, custom drawings, and UI language are stored locally in Chrome's <code>chrome.storage.local</code> storage. Optional Finnhub live-feed keys and BYOK AI keys are stored in <code>chrome.storage.session</code> and cleared when the browser closes. You can clear all data at any time via Chrome's extension storage settings.</p>
+
+  <h2 data-i18n="p_ci_h2">2. Optional External Services (User-Triggered Only)</h2>
+  <p data-i18n="p_ci_p2">ChartIntel AI makes zero background tracking requests. External network requests happen only when you explicitly invoke an optional feature:</p>
+  <p data-i18n-html="p_ci_p2b">• <strong>Market Data Fetch:</strong> Queries Yahoo Finance, Twelve Data (<code>api.twelvedata.com</code>), or Alpha Vantage (<code>www.alphavantage.co</code>) only for symbols you request or add to Watchlist Scout.<br />• <strong>Optional Live Feed:</strong> Connects to Finnhub WebSocket (<code>wss://ws.finnhub.io</code>) only when you start the live feed with your own key.<br />• <strong>Optional BYOK AI Copilot:</strong> Sends your prompt and deterministic chart summary to Google Gemini (<code>generativelanguage.googleapis.com</code>), OpenAI (<code>api.openai.com</code>), or your local Ollama endpoint (<code>localhost</code>) only if you configure a key.<br />• <strong>Optional License Check (Polar.sh):</strong> Sends only your license key and organization ID to <code>api.polar.sh</code> if you activate a license.</p>
+
+  <h2 data-i18n="p_ci_h3">3. Permissions &amp; Why They Are Needed</h2>
+  <p data-i18n-html="p_ci_p3">• <strong>activeTab &amp; scripting:</strong> Captures a chart snip only when you click Snip Chart Region.<br />• <strong>contextMenus &amp; sidePanel:</strong> Adds the right-click snip option and side-panel workspace.<br />• <strong>storage:</strong> Saves watchlists, journal, settings, and session-only optional keys locally.<br />• <strong>alarms &amp; notifications:</strong> Powers optional background Watchlist Scout scans and breakout alerts.<br />• <strong>Optional Host Permissions:</strong> Requested only for market data providers, Finnhub WebSocket, or BYOK AI endpoints you choose.</p>
+
+  <h2 data-i18n="p_ci_h4">4. Financial Disclaimer</h2>
+  <p data-i18n="p_ci_p4">ChartIntel AI is strictly a technical research and educational tool. Detections, indicators, backtests, and AI summaries do not constitute financial or investment advice.</p>
+
+  <h2 data-i18n="priv_contact_h">Contact</h2>
+  <p data-i18n-html="p_contact_body">For support, billing, or privacy inquiries, contact <a href="mailto:tiku8nitrr@gmail.com">tiku8nitrr@gmail.com</a>.</p>
+</main>
+<footer>
+  <div class="wrap footer-inner">
+    <div data-i18n="footer_copy">© 2026 TableLifter Studio · Local-first Chrome extensions</div>
+    <div class="footer-links">
+      <a href="../tablelifter/index.html">TableLifter</a>
+      <a href="../aichatbox/index.html">AI Chat Box</a>
+      <a href="../chemistudio/index.html">ChemiStudio</a>
+      <a href="../hushprompt/index.html">HushPrompt</a>
+      <a href="../chartintel/index.html">ChartIntel AI</a>
+      <a href="../privacy.html" data-i18n="footer_privacy_hub">Privacy Hub</a>
+      <a href="mailto:tiku8nitrr@gmail.com" data-i18n="footer_support">Support</a>
+    </div>
+  </div>
+</footer>
+<script src="../assets/i18n.js"></script>
+</body>
+</html>
