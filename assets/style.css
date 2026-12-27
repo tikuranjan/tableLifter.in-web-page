@@ -434,3 +434,102 @@ code, .prose code { overflow-wrap: anywhere; word-break: break-word; }
   border-radius: 12px;
   display: block;
 }
+
+
+/* Per-tool subtle motion signatures (respects prefers-reduced-motion) */
+.tool-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.26s ease;
+}
+.tool-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(360px circle at 50% 0%, color-mix(in srgb, var(--card-accent, var(--accent)) 14%, transparent), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  pointer-events: none;
+}
+.tool-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--card-accent, var(--accent));
+  box-shadow: 0 14px 32px -12px color-mix(in srgb, var(--card-accent, var(--accent)) 35%, transparent);
+}
+.tool-card:hover::before { opacity: 1; }
+
+.tool-top img {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+}
+.tool-card:hover .tool-top img {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--card-accent, var(--accent)) 45%, transparent);
+}
+
+/* 1. TableLifter Studio: crisp grid snap / lift */
+.tool-card[data-tool="tablelifter"]:hover .tool-top img {
+  animation: tl-grid-snap 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes tl-grid-snap {
+  0% { transform: scale(1) translateY(0); }
+  40% { transform: scale(1.08, 0.94) translateY(2px); }
+  75% { transform: scale(0.98, 1.04) translateY(-3px); }
+  100% { transform: scale(1.05) translateY(-1px); }
+}
+
+/* 2. AI Chat Box: gentle message pulse */
+.tool-card[data-tool="aichatbox"]:hover .tool-top img {
+  animation: acb-pulse 0.7s ease-in-out;
+}
+@keyframes acb-pulse {
+  0%, 100% { transform: scale(1); }
+  35% { transform: scale(1.1) rotate(-3deg); }
+  70% { transform: scale(1.03) rotate(2deg); }
+}
+
+/* 3. ChemiStudio: orbital tilt */
+.tool-card[data-tool="chemistudio"]:hover .tool-top img {
+  animation: cs-orbit 1.2s ease-in-out;
+}
+@keyframes cs-orbit {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(12deg) scale(1.08); }
+  100% { transform: rotate(0deg) scale(1.05); }
+}
+
+/* 4. HushPrompt: privacy shield lock-in */
+.tool-card[data-tool="hushprompt"]:hover .tool-top img {
+  animation: hp-shield 0.5s ease-out;
+}
+@keyframes hp-shield {
+  0% { transform: scale(1.14); filter: brightness(1.25); }
+  60% { transform: scale(0.95); }
+  100% { transform: scale(1.05); filter: brightness(1.05); }
+}
+
+/* 5. ChartIntel AI: breakout tick lift */
+.tool-card[data-tool="chartintel"]:hover .tool-top img {
+  animation: ci-breakout 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes ci-breakout {
+  0% { transform: translate(0, 0) scale(1); }
+  45% { transform: translate(2px, -5px) scale(1.09); }
+  100% { transform: translate(0, -1px) scale(1.05); }
+}
+
+/* 6. VaultPDF: vault press / seal */
+.tool-card[data-tool="vaultpdf"]:hover .tool-top img {
+  animation: vp-seal 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes vp-seal {
+  0% { transform: scale(0.9); }
+  55% { transform: scale(1.1); }
+  100% { transform: scale(1.05); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tool-card, .tool-card::before, .tool-top img {
+    transition: none !important;
+    animation: none !important;
+  }
+  .tool-card:hover { transform: none; }
+}
