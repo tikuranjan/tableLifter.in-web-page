@@ -3,12 +3,21 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title data-i18n="title_vp_priv">Privacy Policy — VaultPDF</title>
-  <meta name="description" content="Privacy Policy for VaultPDF Chrome extension. 100% offline PDF and image privacy toolkit with zero uploads, zero tracking, and zero accounts." />
+  <title data-i18n="vp_priv_title">Privacy Policy — VaultPDF</title>
+  <meta name="description" content="Privacy Policy for VaultPDF Chrome extension (v2.0.12). 100% offline PDF and image privacy toolkit with Chrome Web Store Limited Use compliance." />
+  <link rel="icon" type="image/png" href="../assets/icons/vaultpdf.png" />
   <link rel="canonical" href="https://tablelifter.in/vaultpdf/privacy.html" />
   <link rel="stylesheet" href="../assets/style.css" />
   <style>
     :root { --accent: #f43f5e; }
+    .vp-summary { background: rgba(244, 63, 94, 0.12); border-left: 4px solid #f43f5e; padding: 14px 16px; border-radius: 8px; margin: 16px 0 24px; }
+    .vp-callout { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.12); border-left: 4px solid #f43f5e; padding: 14px 16px; border-radius: 8px; margin: 14px 0 18px; }
+    .vp-table-wrap { overflow-x: auto; margin: 14px 0 18px; }
+    .vp-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .vp-table th, .vp-table td { text-align: left; padding: 9px 11px; border: 1px solid rgba(255, 255, 255, 0.14); vertical-align: top; }
+    .vp-table th { background: rgba(255, 255, 255, 0.06); font-weight: 600; }
+    .prose ul { padding-left: 22px; margin: 8px 0 14px; }
+    .prose li { margin-bottom: 6px; }
   </style>
 </head>
 <body class="bg-glow">
@@ -31,24 +40,122 @@
     </nav>
   </div>
 </header>
+
 <main id="main-content" class="wrap prose">
   <p><a href="index.html" data-i18n="p_back_vp">← Back to VaultPDF</a></p>
-  <h1 data-i18n="priv_vp_h1">Privacy Policy — VaultPDF</h1>
-  <p class="meta" data-i18n="p_vp_meta">Effective Date: December 24, 2026 · Applies to VaultPDF Chrome Extension (v2.0.x) · tablelifter.in</p>
-  <p data-i18n-html="p_vp_sum"><strong>Summary:</strong> VaultPDF processes your PDFs and images 100% inside your browser. We never receive, store, or see your files. There are no accounts, no analytics, no ads, and no tracking.</p>
+  <h1 data-i18n="vp_priv_h1">VaultPDF Privacy Policy</h1>
+  <p class="meta" data-i18n="vp_priv_meta">Effective date: December 27, 2026 · Applies to the VaultPDF Chrome extension (version 2.0.12 / 2.0.x) · Published by TableLifter</p>
 
-  <h2 data-i18n="p_vp_h1">1. Local-Only File Processing</h2>
-  <p data-i18n="p_vp_p1">Merging, splitting, organizing pages, editing text, adding watermarks, filling forms, comparing PDFs, converting, compressing, redacting, signing, stripping PDF metadata, and removing image EXIF/GPS data all run locally in browser memory. Files are read from your device and saved back to your device when you download the result.</p>
+  <p class="vp-summary" data-i18n-html="vp_priv_sum"><strong>In short:</strong> VaultPDF processes your PDFs and images strictly inside your browser. We do not receive, upload, store, or view your files. We use no accounts, no analytics, no advertising, and no trackers. The only network request the extension can ever make is an optional, user-initiated Lifetime Pro license check with Polar.sh.</p>
 
-  <h2 data-i18n-html="p_vp_h2">2. Network Requests &amp; Optional Polar.sh Licensing</h2>
-  <p data-i18n-html="p_vp_p2">Free features make zero network requests. All libraries (<code>pdf-lib</code>, <code>PDF.js</code>, standard fonts, and <code>fflate</code>) are bundled inside the extension package. Optional Pro license activation contacts <code>https://api.polar.sh</code> only when you enter a license key and grant optional host permission, sending solely your license key and organization ID.</p>
+  <h2 data-i18n="vp_priv_s1_h">1. What VaultPDF does with your files</h2>
+  <p data-i18n="vp_priv_s1_p1">Every PDF and image tool runs locally in your browser memory:</p>
+  <ul>
+    <li data-i18n-html="vp_priv_s1_l1"><strong>Free tools:</strong> Merge PDF, Split PDF, Organize Pages, Edit Text (vector text and cosmetic whiteout boxes), Images → PDF, Image KB compression, Export &amp; Meta (PDF → PNG/JPG export and metadata removal), and EXIF Strip.</li>
+    <li data-i18n-html="vp_priv_s1_l2"><strong>Optional Lifetime Pro tools:</strong> Exact Target-KB &amp; Preset PDF Compressor, Permanent Redact &amp; Sign (200 DPI rasterized redaction and offline PII auto-detection), Watermark &amp; Page/Bates Numbering, AcroForm Inspector/Filler/Flattener, and Visual PDF Compare.</li>
+  </ul>
+  <p data-i18n="vp_priv_s1_p2">Your files are read from your device, processed inside browser memory, and saved back to your device when you download the result. VaultPDF never uploads your files, detected PII, signatures, or document contents to any server.</p>
 
-  <h2 data-i18n-html="p_vp_h3">3. Data Stored Locally &amp; Permissions</h2>
-  <p data-i18n-html="p_vp_p3">• <strong><code>storage</code>:</strong> Saves UI language, theme, saved signature stamps, and optional Pro license status locally in <code>chrome.storage.local</code>.<br />• <strong><code>contextMenus</code>:</strong> Adds the right-click "Open VaultPDF Studio" shortcut.<br />• <strong>Optional Host Permission (<code>https://api.polar.sh/*</code>):</strong> Used only to verify an optional $5 Lifetime Pro license key. You can clear all local data anytime in Chrome's extension settings.</p>
+  <h2 data-i18n="vp_priv_s2_h">2. Information we collect (including Authentication Information)</h2>
+  <p data-i18n-html="vp_priv_s2_p1">For all free features and all file processing, VaultPDF collects <strong>no personal information, no authentication information, no files, no browsing history, no analytics, no advertising data, and no crash reports</strong>.</p>
+  <p data-i18n-html="vp_priv_s2_p2">If you choose to purchase and activate the optional Lifetime Pro tier, VaultPDF handles the following <strong>license authentication information</strong> solely to verify or deactivate your license with Polar.sh:</p>
+  <ul>
+    <li data-i18n-html="vp_priv_s2_l1">The license key you enter (format <code>POLAR-...</code>, <code>VP-...</code>, or <code>TL-...</code>)</li>
+    <li data-i18n="vp_priv_s2_l2">The public Polar.sh organization ID for VaultPDF</li>
+    <li data-i18n-html="vp_priv_s2_l3">The generic device label <code>"VaultPDF Chrome Extension"</code> (sent on activation only)</li>
+    <li data-i18n-html="vp_priv_s2_l4">The Polar.sh <code>activation_id</code> returned upon activation (stored locally so you can later free that device slot)</li>
+  </ul>
+  <p data-i18n-html="vp_priv_s2_p3">This license authentication information is disclosed under the <em>Authentication information</em> category on the Chrome Web Store Privacy tab. VaultPDF itself does not collect or receive your name, email address, billing address, or payment card information.</p>
 
-  <h2 data-i18n="priv_contact_h">Contact</h2>
-  <p data-i18n-html="p_contact_body">For support, billing, or privacy inquiries, contact <a href="mailto:tiku8nitrr@gmail.com">tiku8nitrr@gmail.com</a>.</p>
+  <h2 data-i18n="vp_priv_s3_h">3. Network requests</h2>
+  <p data-i18n-html="vp_priv_s3_p1">VaultPDF makes <strong>zero network requests</strong> during file processing or when using any free feature. All libraries and fonts (pdf-lib, PDF.js, standard fonts, and fflate) are bundled directly in the extension package and loaded locally. VaultPDF loads no remote scripts, styles, or fonts.</p>
+  <p data-i18n="vp_priv_s3_p2">Network requests happen only in connection with the optional Lifetime Pro license:</p>
+  <ul>
+    <li data-i18n-html="vp_priv_s3_l1"><strong>Activation:</strong> Only after you enter a license key, click <em>Activate License</em>, and grant the optional host permission for <code>https://api.polar.sh/*</code>, VaultPDF sends an HTTPS <code>POST</code> request to <code>https://api.polar.sh/v1/customer-portal/license-keys/activate</code> containing only your license key, the organization ID, and the generic label <code>"VaultPDF Chrome Extension"</code>. The result (including the returned <code>activation_id</code>) is cached locally so Pro continues to work offline.</li>
+    <li data-i18n-html="vp_priv_s3_l2"><strong>Deactivation:</strong> Only if you click <em>Remove from this device</em> (and an <code>activation_id</code> is stored), VaultPDF attempts an HTTPS <code>POST</code> request to <code>https://api.polar.sh/v1/customer-portal/license-keys/deactivate</code> containing your license key, the organization ID, and the stored <code>activation_id</code> to free that activation slot. Your local license record is cleared even if you are offline or the request fails.</li>
+    <li data-i18n-html="vp_priv_s3_l3"><strong>Optional checkout link:</strong> Clicking <em>Get Lifetime Pro ($5)</em> opens Polar.sh checkout in a separate browser tab. Checkout, receipts, and payment processing occur outside the extension directly on Polar.sh.</li>
+  </ul>
+
+  <h2 data-i18n="vp_priv_s4_h">4. Data stored on your device, retention, and deletion</h2>
+  <p data-i18n-html="vp_priv_s4_p1">VaultPDF stores data strictly on your device using Chrome’s <code>chrome.storage.local</code> API (falling back to browser <code>localStorage</code> only if <code>chrome.storage.local</code> is unavailable). None of this data is synced across devices or transmitted to any server, except during the explicit Polar.sh license activation or deactivation described in Section 3.</p>
+  <div class="vp-table-wrap">
+    <table class="vp-table">
+      <thead>
+        <tr>
+          <th data-i18n="vp_priv_th1">Storage key</th>
+          <th data-i18n="vp_priv_th2">What is stored</th>
+          <th data-i18n="vp_priv_th3">Purpose</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>vaultpdf_lang</code></td>
+          <td data-i18n="vp_priv_r1_w">Language code</td>
+          <td data-i18n="vp_priv_r1_p">Saves your selected interface language (15 supported languages)</td>
+        </tr>
+        <tr>
+          <td><code>vaultpdf_theme</code></td>
+          <td data-i18n-html="vp_priv_r2_w"><code>"dark"</code> or <code>"light"</code></td>
+          <td data-i18n="vp_priv_r2_p">Saves your light/dark theme preference</td>
+        </tr>
+        <tr>
+          <td><code>vaultpdf_sidebar_collapsed</code></td>
+          <td data-i18n="vp_priv_r3_w">Boolean</td>
+          <td data-i18n="vp_priv_r3_p">Remembers whether the Studio sidebar is collapsed</td>
+        </tr>
+        <tr>
+          <td><code>vaultpdf_saved_sig</code></td>
+          <td data-i18n="vp_priv_r4_w">Signature image (base64, type, aspect ratio)</td>
+          <td data-i18n-html="vp_priv_r4_p">Optional locally saved signature for reuse in Redact &amp; Sign</td>
+        </tr>
+        <tr>
+          <td><code>vaultpdf_wm_preset</code></td>
+          <td data-i18n="vp_priv_r5_w">Watermark text, opacity, size, color, angle, Bates prefix</td>
+          <td data-i18n-html="vp_priv_r5_p">Optional reusable preset in Watermark &amp; Numbering</td>
+        </tr>
+        <tr>
+          <td><code>vaultpdf_pro_license</code></td>
+          <td><code>licensed</code>, <code>key</code>, <code>status</code>, <code>mode</code>, <code>activationId</code>, <code>activatedAt</code></td>
+          <td data-i18n="vp_priv_r6_p">Caches your optional Lifetime Pro activation so Pro works offline</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p data-i18n-html="vp_priv_s4_p2"><strong>Retention and deletion:</strong> Processed PDFs and images remain only in browser memory while the Studio tab is open and are discarded when you close the tab or refresh the page. Local storage keys stay on your device until you update them, click <em>Remove from this device</em> (which clears <code>vaultpdf_pro_license</code>), clear the extension’s storage, or uninstall VaultPDF.</p>
+
+  <h2 data-i18n="vp_priv_s5_h">5. Permissions</h2>
+  <ul>
+    <li data-i18n-html="vp_priv_s5_l1"><code>contextMenus</code>: Adds the <em>“Open VaultPDF Studio”</em> item to the right-click menu on pages and images. Clicking it opens the local Studio page in a new tab; it does not read page content or capture clicked images.</li>
+    <li data-i18n-html="vp_priv_s5_l2"><code>storage</code>: Stores the local-only preferences, optional presets, and cached offline Pro license record listed in Section 4.</li>
+    <li data-i18n-html="vp_priv_s5_l3"><code>optional_host_permissions</code> (<code>https://api.polar.sh/*</code>): Not requested at install. Prompted only when you click <em>Activate License</em> for optional Lifetime Pro verification via Polar.sh.</li>
+  </ul>
+  <p data-i18n="vp_priv_s5_p1">VaultPDF does not request access to websites you visit, tabs content, cookies, or your browsing history.</p>
+
+  <h2 data-i18n-html="vp_priv_s6_h">6. Third parties &amp; Chrome Web Store Limited Use compliance</h2>
+  <p data-i18n-html="vp_priv_s6_p1">We do not sell, rent, or trade any user data. The only third party that receives data from the extension is <strong>Polar.sh</strong> (<code>api.polar.sh</code>), and only for the optional, user-initiated Lifetime Pro license activation and deactivation described in Section 3. Payments, taxes, and receipts for optional Lifetime Pro purchases are processed directly by Polar.sh under Polar.sh’s own privacy policy.</p>
+  <div class="vp-callout">
+    <p style="margin:0;" data-i18n-html="vp_priv_lu_h"><strong>Affirmative Limited Use Statement:</strong> VaultPDF’s use and handling of user data (including optional license authentication information) complies with the <strong>Chrome Web Store User Data Policy</strong>, including the <strong>Limited Use</strong> requirements:</p>
+    <ul style="margin:8px 0 0;">
+      <li data-i18n-html="vp_priv_lu_l1"><strong>Allowed use:</strong> Data is used strictly to provide or improve VaultPDF’s single purpose (local PDF and image processing, and optional license verification when requested by the user).</li>
+      <li data-i18n-html="vp_priv_lu_l2"><strong>Allowed transfer:</strong> Data is not transferred to third parties except as strictly necessary to provide the user-initiated license verification with Polar.sh, to comply with applicable law, or for security and fraud prevention.</li>
+      <li data-i18n-html="vp_priv_lu_l3"><strong>Prohibited advertising, sales, and lending:</strong> Data is never used or transferred for personalized, re-targeted, or interest-based advertising; never sold to advertising platforms, data brokers, or information resellers; and never used to determine creditworthiness or for lending purposes.</li>
+      <li data-i18n-html="vp_priv_lu_l4"><strong>Prohibited human interaction:</strong> VaultPDF does not permit humans to read user data. We never receive your files, and optional license records are not read by humans except under the narrow exceptions allowed by Chrome Web Store policy (explicit user consent to provide requested support, security/abuse investigation, aggregated and anonymized internal operations, or compliance with applicable law).</li>
+    </ul>
+  </div>
+
+  <h2 data-i18n="vp_priv_s7_h">7. Security</h2>
+  <p data-i18n="vp_priv_s7_p1">All file processing stays inside your browser’s local memory and never crosses the network. Optional Polar.sh license activation and deactivation requests are transmitted strictly over encrypted HTTPS (TLS). Activated license keys are masked in the extension UI and stored only in extension-local storage on your device.</p>
+
+  <h2 data-i18n="vp_priv_s8_h">8. Children</h2>
+  <p data-i18n="vp_priv_s8_p1">VaultPDF does not knowingly collect personal information from anyone, including children under 13.</p>
+
+  <h2 data-i18n="vp_priv_s9_h">9. Changes to this policy</h2>
+  <p data-i18n="vp_priv_s9_p1">If our data handling practices change, we will update the effective date at the top of this page and publish the revised policy at this address. For any material change to how user data is collected, used, or shared, we will prominently disclose the change to existing users (for example, inside the extension UI) before collecting any new data.</p>
+
+  <h2 data-i18n="vp_priv_s10_h">10. Contact</h2>
+  <p data-i18n-html="vp_priv_s10_p1">Publisher: <strong>TableLifter</strong> (<a href="https://tablelifter.in" target="_blank" rel="noopener noreferrer">https://tablelifter.in</a>)<br />Questions about this policy or data requests: <a href="mailto:support@tablelifter.in"><strong>support@tablelifter.in</strong></a></p>
 </main>
+
 <footer>
   <div class="wrap footer-inner">
     <div data-i18n="footer_copy">© 2026 TableLifter Studio · Local-first Chrome extensions</div>
