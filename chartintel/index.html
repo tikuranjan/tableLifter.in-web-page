@@ -78,7 +78,9 @@
     <h1 data-i18n-html="ci_h1">Analyze stock charts &amp; patterns <span>100% locally in Chrome</span>.</h1>
     <p class="lead" data-i18n="ci_lead">Snip chart screenshots, fetch OHLCV or drop CSVs, detect classical P0–P2 &amp; SMC patterns, plot Volume Profile &amp; indicators, replay bar-by-bar, backtest with zero lookahead, and calculate R:R.</p>
     <div class="cta-row">
-      <a class="btn btn-primary" href="#features" data-i18n="ci_btn_features">Explore Features</a>
+      <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/chartintel-ai-%E2%80%94-chart-stu/aikcojnkmbbjilmbidjgfalngplbkmkm" target="_blank" rel="noopener" data-i18n="btn_add_chrome_free">Add to Chrome — Free</a>
+      <a class="btn btn-secondary" href="#demo" data-i18n="btn_watch_demo">Watch Demo</a>
+      <a class="btn btn-secondary" href="#features" data-i18n="ci_btn_features">Explore Features</a>
       <a class="btn btn-secondary" href="#pricing" data-i18n="btn_pricing">Pricing</a>
       <a class="btn btn-secondary" href="privacy.html" data-i18n="btn_privacy_policy">Privacy Policy</a>
     </div>
@@ -89,6 +91,22 @@
       <span class="pill" data-i18n="ci_pill_agents">Copilot &amp; Scout Agents</span>
       <span class="pill" data-i18n="ci_pill_free">Free Launch</span>
       <span class="pill" data-i18n="ci_pill_local">100% Local</span>
+    </div>
+  </section>
+
+  <section id="demo" aria-labelledby="demo-heading">
+    <div class="sec-head">
+      <h2 id="demo-heading" data-i18n="ci_demo_h">Watch ChartIntel AI in Action</h2>
+      <p data-i18n="ci_demo_sub">See interactive candlestick overlays, AI Chart Copilot, Watchlist Scout auto-scanning, and instant 10-Q/PDF financial summaries in Chrome.</p>
+    </div>
+    <div class="video-wrap">
+      <div class="video-frame" data-yt-id="LH1aLRlt5jI" data-yt-title="ChartIntel AI v2.5.21 — AI Chart Copilot, Watchlist Scout &amp; Instant 10-Q/PDF Financial Cards">
+        <a class="video-facade" href="https://www.youtube.com/watch?v=LH1aLRlt5jI" target="_blank" rel="noopener" aria-label="Play video: ChartIntel AI v2.5.21 — AI Chart Copilot, Watchlist Scout &amp; Instant 10-Q/PDF Financial Cards">
+          <img src="https://i.ytimg.com/vi/LH1aLRlt5jI/hqdefault.jpg" alt="ChartIntel AI v2.5.21 — AI Chart Copilot, Watchlist Scout &amp; Instant 10-Q/PDF Financial Cards" loading="lazy" />
+          <span class="video-play-btn" aria-hidden="true"></span>
+        </a>
+      </div>
+      <p class="video-caption"><a href="https://www.youtube.com/watch?v=LH1aLRlt5jI" target="_blank" rel="noopener" data-i18n="btn_watch_yt">Watch on YouTube</a></p>
     </div>
   </section>
 
@@ -189,7 +207,7 @@
             <li data-i18n="ci_free_4">Local Chart Copilot, optional BYOK AI &amp; PDF/PNG/JSON export</li>
           </ul>
         </div>
-        <span class="btn btn-primary" style="cursor:default;opacity:0.95;" data-i18n="ci_btn_cws_soon">Coming Soon on Chrome Web Store</span>
+        <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/chartintel-ai-%E2%80%94-chart-stu/aikcojnkmbbjilmbidjgfalngplbkmkm" target="_blank" rel="noopener" data-i18n="btn_install_cws">Install from Chrome Web Store</a>
       </div>
       <div class="price-card">
         <div>
@@ -234,5 +252,27 @@
   </div>
 </footer>
 <script src="../assets/i18n.js"></script>
+<script>
+  (function () {
+    document.querySelectorAll('.video-frame[data-yt-id]').forEach(function (box) {
+      var link = box.querySelector('.video-facade');
+      if (!link) return;
+      link.addEventListener('click', function (e) {
+        if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
+        e.preventDefault();
+        var id = box.getAttribute('data-yt-id');
+        var title = box.getAttribute('data-yt-title') || 'YouTube video';
+        var iframe = document.createElement('iframe');
+        iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0';
+        iframe.title = title;
+        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        iframe.allowFullscreen = true;
+        box.innerHTML = '';
+        box.appendChild(iframe);
+      });
+    });
+  })();
+</script>
 </body>
 </html>
