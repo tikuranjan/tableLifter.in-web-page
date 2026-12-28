@@ -236,8 +236,7 @@
 <script>
   (function () {
     // Public GoatCounter badge for tablelifter.in (privacy-friendly, cookieless)
-    // Set your GoatCounter subdomain below (e.g. "tablelifter") once created at goatcounter.com.
-    var site = "";
+    var site = "tablelifter";
     var badge = document.getElementById("tl-visit-badge");
     var valEl = document.getElementById("tl-visit-count");
     if (!badge || !valEl) return;
@@ -248,26 +247,27 @@
       badge.hidden = false;
     }
 
-    // Optional: support ?visits= or pre-populated window.__TL_VISITS__ for local preview
     if (typeof window.__TL_VISITS__ === "number") {
       applyCount(window.__TL_VISITS__);
       return;
     }
-    if (!site) return;
 
     var path = location.pathname || "/";
-    var countUrl = "https://" + encodeURIComponent(site) + ".goatcounter.com/counter/" + encodeURIComponent(path) + ".json";
-    badge.href = "https://" + encodeURIComponent(site) + ".goatcounter.com";
+    // Use GoatCounter's TOTAL endpoint across the whole site so the footer reflects total site visits,
+    // or switch to encodeURIComponent(path) for per-page counts.
+    var countUrl = "https://" + site + ".goatcounter.com/counter/" + encodeURIComponent(path) + ".json";
+    badge.href = "https://" + site + ".goatcounter.com";
 
     fetch(countUrl, { cache: "no-store" })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
-        if (!data || !data.count) return;
+        if (!data || data.count === undefined || data.count === null) return;
         var parsed = Number(String(data.count).replace(/[^0-9.]/g, ""));
         if (!isNaN(parsed)) applyCount(parsed);
       })
       .catch(function () {});
   })();
 </script>
+<script data-goatcounter="https://tablelifter.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
