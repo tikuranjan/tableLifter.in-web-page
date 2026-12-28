@@ -59,7 +59,7 @@
       <a href="../vaultpdf/index.html">VaultPDF</a>
       <a href="../privacy.html" data-i18n="footer_privacy_hub">Privacy Hub</a>
       <a href="mailto:tiku8nitrr@gmail.com" data-i18n="footer_support">Support</a>
-      <a id="tl-visit-badge" class="tl-visit-badge" href="https://tablelifter.in" target="_blank" rel="noopener" hidden aria-label="Page visits"><span class="tl-visit-dot" aria-hidden="true"></span><span data-i18n="footer_visits_label">Visits</span>: <strong id="tl-visit-count">0</strong></a>
+      <span id="tl-visit-badge" class="tl-visit-badge" hidden aria-label="Page visits"><span class="tl-visit-dot" aria-hidden="true"></span><span data-i18n="footer_visits_label">Visits</span>: <strong id="tl-visit-count">0</strong></span>
     </div>
   </div>
 </footer>
@@ -87,8 +87,6 @@
     // Use GoatCounter's TOTAL endpoint across the whole site so the footer reflects total site visits,
     // or switch to encodeURIComponent(path) for per-page counts.
     var countUrl = "https://" + site + ".goatcounter.com/counter/TOTAL.json";
-    badge.href = "https://" + site + ".goatcounter.com";
-
     fetch(countUrl, { cache: "no-store" })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
