@@ -244,7 +244,7 @@
     var path = location.pathname || "/";
     // Use GoatCounter's TOTAL endpoint across the whole site so the footer reflects total site visits,
     // or switch to encodeURIComponent(path) for per-page counts.
-    var countUrl = "https://" + site + ".goatcounter.com/counter/" + encodeURIComponent(path) + ".json";
+    var countUrl = "https://" + site + ".goatcounter.com/counter/TOTAL.json";
     badge.href = "https://" + site + ".goatcounter.com";
 
     fetch(countUrl, { cache: "no-store" })
