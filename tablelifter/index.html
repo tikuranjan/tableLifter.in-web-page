@@ -217,9 +217,46 @@
       <a href="../vaultpdf/index.html">VaultPDF</a>
       <a href="../privacy.html" data-i18n="footer_privacy_hub">Privacy Hub</a>
       <a href="mailto:tiku8nitrr@gmail.com" data-i18n="footer_support">Support</a>
+      <a id="tl-visit-badge" class="tl-visit-badge" href="https://tablelifter.in" target="_blank" rel="noopener" hidden aria-label="Page visits"><span class="tl-visit-dot" aria-hidden="true"></span><span data-i18n="footer_visits_label">Visits</span>: <strong id="tl-visit-count">0</strong></a>
     </div>
   </div>
 </footer>
 <script src="../assets/i18n.js"></script>
+<script>
+  (function () {
+    // Public GoatCounter badge for tablelifter.in (privacy-friendly, cookieless)
+    // Set your GoatCounter subdomain below (e.g. "tablelifter") once created at goatcounter.com.
+    var site = "";
+    var badge = document.getElementById("tl-visit-badge");
+    var valEl = document.getElementById("tl-visit-count");
+    if (!badge || !valEl) return;
+
+    function applyCount(n) {
+      if (typeof n !== "number" || !isFinite(n) || n < 0) return;
+      valEl.textContent = n.toLocaleString();
+      badge.hidden = false;
+    }
+
+    // Optional: support ?visits= or pre-populated window.__TL_VISITS__ for local preview
+    if (typeof window.__TL_VISITS__ === "number") {
+      applyCount(window.__TL_VISITS__);
+      return;
+    }
+    if (!site) return;
+
+    var path = location.pathname || "/";
+    var countUrl = "https://" + encodeURIComponent(site) + ".goatcounter.com/counter/" + encodeURIComponent(path) + ".json";
+    badge.href = "https://" + encodeURIComponent(site) + ".goatcounter.com";
+
+    fetch(countUrl, { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (!data || !data.count) return;
+        var parsed = Number(String(data.count).replace(/[^0-9.]/g, ""));
+        if (!isNaN(parsed)) applyCount(parsed);
+      })
+      .catch(function () {});
+  })();
+</script>
 </body>
 </html>
